@@ -35,3 +35,7 @@ Open the hosted simulator in Safari. Tap Share → Add to Home Screen, enable Op
 Edit `src/`. The Apple web app needs no Xcode or Apple account. Run `node scripts/build-pwa.cjs` with Node 22 in a clean checkout. Publish the contents of the new `pwa/` folder together at one HTTPS path. The build verifies asset references and icon sizes and fingerprints the offline cache. Keep the same origin and path for updates. The native `ios/` wrapper is optional and separate.
 
 **Actions → Simulator builds** packages the PWA, unsigned Windows EXEs and a debug APK on pushes to main or manual runs. Download each successful job's artifact from its run. The web artifact needs a hosting deployment after a change. The Android test signing key can change between runners, so back up progress before switching builds. Existing `dist/` downloads are separate from these builds.
+
+### Optional public GitHub Pages deployment
+
+If your plan supports Pages for this private repository, select Settings → Pages → Source → GitHub Actions. Under Actions, run **Publish Apple web app** on main. The job publishes only the staged app and shows the install URL. All questions will be publicly readable. Repeat after web changes. Keep the repository private.
