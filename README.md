@@ -1,4 +1,4 @@
-# Ohio Contractor Plumbing Exam Simulator (v2.0.0)
+# Ohio Contractor Plumbing Exam Simulator (v2.0.1)
 
 Offline-first exam simulator and field reference for the **Ohio Construction Industry Licensing Board (OCILB) Plumbing Contractor** and **Ohio Contractor's Business & Law** exams.
 
@@ -11,22 +11,19 @@ Offline-first exam simulator and field reference for the **Ohio Construction Ind
 
 [Open the web app](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/) · [Download Android or Windows](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/)
 
-For the latest question corrections use the web app. The downloadable 2.0.0 installers predate the December review. This independent practice bank is not an official exam. Check current code editions and exam references. Run `node scripts/check-bank.cjs` from the repository root to check bank structure and selected answer keys.
+The web app and 2.0.1 downloads include the December question corrections. This independent practice bank is not an official exam. Check current code editions and exam references. Run `node scripts/check-bank.cjs` from the repository root to check bank structure and selected answer keys.
 
 ## Install on Your Device (One Repo for All Platforms)
 
 You do **not** need separate repositories for Windows, Android, and iPhone. Everything lives in this single repository:
 
 ### Windows (PC / Laptop)
-Use the Windows installer on the downloads page above. Windows may warn because the file is unsigned.
+Use the per-user x64 MSI installer on the downloads page above. Windows may warn because the file is unsigned. Export your progress first if switching from the 2.0.0 EXE. The MSI installs separately.
 
 ### Android (Phone / Tablet)
 1. Download the APK from the downloads page above.
 2. Tap the `.apk` in your **Files** app.
-3. If prompted:
-   - Enable **Allow from this source** for your browser or Files app.
-   - On Google Play Protect's scan prompt, tap **More details → Install anyway**.
-   - On Samsung Galaxy phones, if **Auto Blocker** is on (*Settings → Security and privacy → Auto Blocker*), turn it off temporarily to sideload.
+3. Follow Android’s installation prompts. If a security policy blocks installation, use the web app.
 
 ### iPhone and iPad
 
