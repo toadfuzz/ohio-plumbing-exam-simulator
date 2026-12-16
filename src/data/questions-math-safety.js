@@ -671,7 +671,7 @@ window.QUESTION_BANKS.mathSafety = [
     subtopic: "Underground Utilities",
     codeEdition: "OSHA 29 CFR 1926.651(b)",
     ohioAmendment: false,
-    ohioNote: "In Ohio, ORC 3781.25–.32 requires notifying OHIO811 at least 48 hours (excluding weekends/holidays) before excavating.",
+    ohioNote: "For routine Ohio excavations, give notice at least two working days ahead, excluding the notification day, and no more than 16 calendar days ahead. See ORC 3781.28 for exceptions.",
     difficulty: "core",
     tags: ["osha", "utilities", "excavation", "811"],
     question: "Per OSHA 29 CFR 1926.651(b)(3), when excavation operations approach the estimated location of underground sewer, water, gas, or electric lines, how must the exact location be determined?",
@@ -795,21 +795,16 @@ window.QUESTION_BANKS.mathSafety = [
     track: "ocilb-trade",
     category: "Plumbing Math & Safety",
     subtopic: "Hot Work & Soldering/Brazing",
-    codeEdition: "OSHA 29 CFR 1926.352 / NFPA 51B; Modern Plumbing 9th Ed.",
+    codeEdition: "OSHA construction standards",
     ohioAmendment: false,
     ohioNote: "",
     difficulty: "core",
     tags: ["osha", "hot-work", "fire-watch", "brazing"],
-    question: "When brazing or soldering with an open flame in a commercial building near combustible materials that cannot be relocated 35 feet away, what fire protection measure is required per OSHA 1926.352 and NFPA 51B?",
-    options: [
-      "Connect a garden hose anywhere on the building site",
-      "Shield within 35 ft, extinguisher ready, 30-min fire watch",
-      "No fire watch needed when using propane or MAPP",
-      "Only wet adjacent wood studs with water first"
-    ],
+    question: "Under OSHA construction rules, ordinary fire precautions are insufficient for a hot-work job. How long must additional personnel watch for fire?",
+    options: ["Only until the torch is shut off","During the work and afterward until there is no remaining possibility of fire","Exactly 30 minutes after the work, even if ignition is still possible","Only until the last worker leaves the area"],
     correct: 1,
-    explanation: "Per OSHA 29 CFR 1926.352 and NFPA 51B, combustibles within 35 feet must be relocated or protected with fire-resistant shields/blankets, extinguishing equipment must be immediately available, and a fire watch must be posted during hot work and for at least 30 minutes (or per site permit) after completion.",
-    reference: "OSHA 29 CFR 1926.352; NFPA 51B; Modern Plumbing 9th Ed."
+    explanation: "OSHA requires a watch during the operation and long enough afterward to rule out fire. The regulation does not set a universal 30-minute cutoff. Follow any additional permit and fire-code requirements.",
+    reference: "29 CFR 1926.352(e)"
   },
   {
     id: 264,
@@ -860,19 +855,14 @@ window.QUESTION_BANKS.mathSafety = [
     subtopic: "Ohio 811 Underground Utility Notice",
     codeEdition: "ORC 3781.25–.32 (OHIO811)",
     ohioAmendment: true,
-    ohioNote: "Ohio-specific excavation statute: ORC §3781.28 (as updated by HB 227) requires notifying OHIO811 at least 2 working days (48 hours) excluding weekends/holidays, up to 16 calendar days before digging.",
+    ohioNote: "Ohio excludes the notice day. Two working days is not a rolling 48-hour countdown.",
     difficulty: "foundational",
     tags: ["ohio-law", "ohio811", "excavation", "orc-3781.28", "safety"],
-    question: "Under Ohio's underground utility damage prevention law (ORC §3781.28 / OHIO811), how far in advance must a contractor notify OHIO811 before beginning trenching or excavation?",
-    options: [
-      "At least 24 hours (1 calendar day) prior to digging",
-      "At least 2 working days (48 hrs), excluding weekends/holidays (max 16 days)",
-      "At least 7 calendar days prior to digging",
-      "Only when excavating deeper than 5 feet on public right-of-way"
-    ],
+    question: "For a routine Ohio excavation with no statutory exception, what notice window applies under ORC 3781.28(A)?",
+    options: ["At least 24 hours (1 calendar day) prior to digging","At least two working days excluding the notification day, up to 16 calendar days ahead","At least 7 calendar days prior to digging","Only when excavating deeper than 5 feet on public right-of-way"],
     correct: 1,
-    explanation: "Per ORC §3781.28 (OHIO811), excavators must notify the protection service at least 2 working days (48 hours), excluding weekends and legal holidays, and not more than 16 calendar days before commencing excavation, regardless of trench depth, so underground utility owners can mark facilities.",
-    reference: "ORC §§3781.25–3781.32 (OHIO811)"
+    explanation: "Do not count the day notice is given. For a Monday notification with no intervening holiday, Tuesday and Wednesday are the two working days. Thursday is the earliest ordinary start if other requirements are satisfied. Notice cannot be more than 16 calendar days ahead.",
+    reference: "ORC 3781.28(A), effective June 9, 2026"
   }
 ];
 

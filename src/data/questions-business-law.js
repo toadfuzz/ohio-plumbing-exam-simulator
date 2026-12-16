@@ -1132,13 +1132,8 @@ window.QUESTION_BANKS.businessLaw = [
     ohioNote: "",
     difficulty: "core",
     tags: ["osha", "fall-protection", "1926.501", "scaffolds"],
-    question: "Under OSHA construction standards, at what working heights above a lower level is fall protection generally triggered for general construction (1926.501) and for scaffolds (1926.451)?",
-    options: [
-      "6 feet general construction; 10 feet on scaffolds",
-      "4 feet general construction; 6 feet on scaffolds",
-      "8 feet general construction; 12 feet on scaffolds",
-      "10 feet for both"
-    ],
+    question: "Under OSHA construction rules, when does fall protection generally apply at an unprotected floor edge and when does it apply on a scaffold above a lower level?",
+    options: ["Floor edge at 6 feet or more, scaffold at more than 10 feet","4 feet general construction; 6 feet on scaffolds","8 feet general construction; 12 feet on scaffolds","10 feet for both"],
     correct: 0,
     explanation: "Per 29 CFR 1926.501, fall protection is required at 6 feet or more in general construction (Subpart M). On scaffolds (Subpart L, 1926.451(g)), fall protection is required at more than 10 feet above a lower level.",
     reference: "OSHA 29 CFR 1926.501 & 1926.451(g)"
@@ -1639,21 +1634,16 @@ window.QUESTION_BANKS.businessLaw = [
     track: "business-law",
     category: "Tax Laws",
     subtopic: "W-2 vs. 1099-NEC",
-    codeEdition: "IRS Instructions; NASCLA Ohio 4th Ed.",
+    codeEdition: "2026 federal information reporting",
     ohioAmendment: false,
     ohioNote: "",
     difficulty: "foundational",
     tags: ["taxes", "1099-nec", "w-2", "w-9"],
-    question: "Which IRS forms are required when hiring an unincorporated independent subcontractor paid $600 or more during the year, and by what date must the annual statement be furnished?",
-    options: [
-      "Obtain Form W-9 before paying and issue Form 1099-NEC by January 31",
-      "No tax forms are needed under $10,000",
-      "Obtain Form I-9 and issue Form W-2 by April 15",
-      "Obtain Form 940 and issue Form 1099-NEC by March 31"
-    ],
+    question: "In 2026, a business pays a U.S. sole proprietor $2,500 by check for subcontract labor. No backup withholding or reporting exception applies. Which forms cover taxpayer identification and year-end nonemployee compensation?",
+    options: ["Request Form W-9 and report the payment on Form 1099-NEC","No tax forms are needed under $10,000","Obtain Form I-9 and issue Form W-2 by April 15","Obtain Form 940 and issue Form 1099-NEC by March 31"],
     correct: 0,
-    explanation: "Obtain a signed Form W-9 (Taxpayer Identification Number) before paying a subcontractor; if $600 or more is paid in nonemployee compensation to an unincorporated entity/individual, furnish Form 1099-NEC by January 31.",
-    reference: "IRS Form 1099-NEC & W-9 Instructions; NASCLA Ohio 4th Ed."
+    explanation: "The 2026 reporting threshold for these service payments is $2,000. The $2,500 check exceeds it. Request the payee’s taxpayer identification on Form W-9 and report compensation on Form 1099-NEC. The former $600 threshold applied to 2025 payments.",
+    reference: "IRS Form 1099-NEC and Form W-9 instructions, tax year 2026"
   },
   {
     id: 343,
@@ -1712,12 +1702,7 @@ window.QUESTION_BANKS.businessLaw = [
     difficulty: "core",
     tags: ["project-management", "cpm", "float", "slack"],
     question: "What is the difference between 'Total Float' and 'Free Float' in project scheduling?",
-    options: [
-      "Total float delays project end; free float delays successor start",
-      "Free float applies only to critical-path tasks; total float to subs",
-      "Total float is measured in dollars; free float is measured in days",
-      "Both terms have the exact same meaning in CPM scheduling"
-    ],
+    options: ["Total float protects the project finish date. Free float protects the next activity’s earliest start.","Free float applies only to critical-path tasks; total float to subs","Total float is measured in dollars; free float is measured in days","Both terms have the exact same meaning in CPM scheduling"],
     correct: 0,
     explanation: "Total Float measures schedule flexibility relative to the overall project completion date, whereas Free Float measures how much an activity can slip without pushing back the early start of the next dependent activity.",
     reference: "NASCLA Ohio 4th Ed., Project Scheduling"
@@ -1904,7 +1889,7 @@ window.QUESTION_BANKS.businessLaw = [
     ohioNote: "Ohio-specific rule: 10 CE hours annually (or 30 hours for triennial renewal).",
     difficulty: "core",
     tags: ["licensing", "ohio-law", "ocilb", "continuing-education"],
-    question: "How many hours of OCILB-approved continuing education (CE) must an active Ohio Plumbing Contractor complete for license renewal?",
+    question: "Under the standard OCILB renewal rule, how much continuing education does an active Ohio plumbing contractor need if the compliant contractor exception and individual waivers do not apply?",
     options: [
       "10 hours per year (or 30 hours per 3-year triennial renewal cycle)",
       "24 hours per year",
@@ -1913,19 +1898,19 @@ window.QUESTION_BANKS.businessLaw = [
     ],
     correct: 0,
     explanation: "Per OAC 4101:16-2-08, active OCILB licensees must complete 10 classroom hours of board-approved continuing education per year (or 30 hours per 3-year triennial cycle). Licensees enrolled in the Compliant Contractor Program (OAC 4101:16-1-08) qualify for a reduced 8 hours/year (24 hours triennial).",
-    reference: "ORC Ch. 4740; OAC Ch. 4101:16"
+    reference: "OAC 4101:16-2-08 and 4101:16-1-08"
   },
   {
     id: 355,
     track: "business-law",
     category: "Licensing (OCILB)",
-    subtopic: "Assignment & 90-Day Disassociation Rule",
+    subtopic: "License assignment after death",
     codeEdition: "ORC 4740.07; OAC 4101:16",
     ohioAmendment: false,
-    ohioNote: "Ohio-specific statute: ORC § 4740.07 restricts license assignment and provides a 90-day transition rule.",
+    ohioNote: "The specialty section must be notified immediately when the association ends.",
     difficulty: "advanced",
     tags: ["licensing", "ohio-law", "ocilb", "orc-4740.07"],
-    question: "Under ORC § 4740.07, if an OCILB-licensed plumbing contractor leaves (disassociates from) their assigned contracting company or passes away, how long is the statutory grace/transition window before the company loses valid license assignment?",
+    question: "An Ohio contractor who assigned a license to a company dies. Under ORC 4740.07(D)(1)(a), how long after death does the assignment become invalid?",
     options: [
       "14 calendar days",
       "30 calendar days",
@@ -1933,8 +1918,8 @@ window.QUESTION_BANKS.businessLaw = [
       "1 full year"
     ],
     correct: 2,
-    explanation: "Under ORC § 4740.07 and OAC 4101:16, an individual's license must be assigned to a contracting company; upon disassociation or death, a 90-calendar-day period governs transition before reassignment or mandatory inactive status.",
-    reference: "ORC § 4740.07; OAC Ch. 4101:16"
+    explanation: "The death provision uses 90 calendar days after death. For a change of company, the statute counts from completion of the change form and allows an earlier agreed date. The notice duty is immediate.",
+    reference: "ORC 4740.07(D)(1)(a)–(c)"
   },
   {
     id: 356,
@@ -1954,8 +1939,8 @@ window.QUESTION_BANKS.businessLaw = [
       "Their OCILB license is permanently revoked after 30 days"
     ],
     correct: 0,
-    explanation: "While in inactive/escrow status, a licensee pays the $60 annual renewal fee without needing $500,000 liability insurance or annual CE—but is strictly prohibited from contracting or pulling commercial permits until reassigned and reactivated.",
-    reference: "ORC Ch. 4740; OAC Ch. 4101:16"
+    explanation: "Inactive licenses require annual renewal. Liability insurance and ongoing CE are waived during inactive status. Reactivation requires separate steps, including applicable make-up education. An inactive license cannot be used for contracting.",
+    reference: "OAC 4101:16-2-12 and 4101:16-2-07"
   },
   {
     id: 357,
@@ -2013,16 +1998,11 @@ window.QUESTION_BANKS.businessLaw = [
     ohioNote: "",
     difficulty: "core",
     tags: ["business-org", "partnership", "limited-partner"],
-    question: "In a Limited Partnership (LP), what happens if a limited partner begins actively managing daily operations and signing contracts on behalf of the firm?",
-    options: [
-      "Nothing changes; they retain full limited liability",
-      "They risk losing limited liability like a general partner",
-      "The partnership automatically converts into an S-Corporation",
-      "The partnership automatically becomes tax-exempt"
-    ],
+    question: "Under ORC 1782.19(A), an Ohio limited partner participates in control beyond the protected activities and is not a general partner. Who may hold the partner liable on that basis alone?",
+    options: ["Nothing changes; they retain full limited liability","Those who transact with the partnership with actual knowledge of that participation","The partnership automatically converts into an S-Corporation","The partnership automatically becomes tax-exempt"],
     correct: 1,
-    explanation: "General partners have unlimited joint and several liability and manage the business. Limited partners enjoy liability capped at their capital contribution only so long as they remain passive investors without exercising control.",
-    reference: "NASCLA Ohio 4th Ed., Partnerships"
+    explanation: "Control alone does not give every creditor a claim. The person must transact with the partnership and actually know of the participation in control. Division (B) lists protected activities.",
+    reference: "ORC 1782.19(A)–(B)"
   },
   {
     id: 360,

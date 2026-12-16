@@ -1021,7 +1021,7 @@
         "Pipe wall schedule and material thickness alone",
         "Building roof elevation above grade alone"
       ],
-      correct: 0,
+      correct: 1,
       explanation: "Per 2021 IPC and 2024 OPC Section 604.1 and Appendix E (Sections E103.3 and E104.1), domestic water piping sizing accounts for total Water Supply Fixture Units (WSFU) converted to peak GPM demand, maximum developed length (plus fitting friction allowances), and available static pressure after elevation/meter losses, ensuring outlets meet Table 604.3 minimum pressures.",
       reference: "IPC / OPC Section 604.1, Table 604.3 & Appendix E",
       diagram: {

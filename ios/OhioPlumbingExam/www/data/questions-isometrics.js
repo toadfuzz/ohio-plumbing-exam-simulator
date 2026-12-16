@@ -724,28 +724,23 @@
       subtopic: "Island Fixture Vent Cleanout Requirement",
       codeEdition: "2024 OPC / 2021 IPC",
       ohioAmendment: false,
-      ohioNote: "Section 916.4 cleanout rules are adopted unmodified in 2024 OPC.",
+      ohioNote: "Ohio adopts the island fixture vent rule in Section 916.3.",
       difficulty: "core",
-      tags: ["isometric", "island-vent", "cleanout", "section-916.4"],
-      question: "The isometric details an island fixture vent for a kitchen island sink. Under IPC Sections 916.2–916.4, where must cleanouts be installed on this island venting arrangement?",
-      options: [
-        "On both the vertical vent drop and the drainage pipe below the flood level rim",
-        "Only on the outdoor building sewer",
-        "Only on the horizontal foot vent below the slab",
-        "Cleanouts are prohibited on island fixture vents"
-      ],
+      tags: ["isometric","island-vent","cleanout","section-916.3"],
+      question: "What cleaning access must the island vent in the drawing provide below the sink flood level rim?",
+      options: ["Cleanout access for rodding all vent piping below the flood level rim","Only on the outdoor building sewer","Only on the horizontal foot vent below the slab","Cleanouts are prohibited on island fixture vents"],
       correct: 0,
-      explanation: "Per IPC / OPC Section 916.4 (Cleanouts), cleanouts shall be provided on the vent pipe and the drainage pipe below the flood level rim of the fixture (at accessible locations under the island cabinet) so the under-slab loop and foot vent can be rodded if obstructed.",
-      reference: "IPC / OPC Sections 916.1–916.4",
+      explanation: "Locate cleanouts so all vent piping below the flood level rim can be rodded. One cleanout can allow rodding in both directions. The rule does not prescribe one cleanout on each drop.",
+      reference: "2021 IPC Section 916.3",
       diagram: {
         template: "island-vent",
         title: "Kitchen Island Fixture Vent Isometric",
         subtitle: "2024 OPC / 2021 IPC Section 916",
         params: {
           targetLabel: "Required Cleanout Locations: ?",
-          solvedLabel: "Cleanouts on Vent & Drain Drops Below Rim"
+          solvedLabel: "Rod all vent piping below the rim"
         },
-        solutionLabels: ["Cleanouts Required on Vent & Drain Below Rim (916.4)"]
+        solutionLabels: ["Access for rodding below the rim (916.3)"]
       }
     },
     {
@@ -1210,7 +1205,7 @@
       subtopic: "Ohio Roof Vent Terminal Extension (Amendment)",
       codeEdition: "2024 OPC / OAC 4101:3-9-01",
       ohioAmendment: true,
-      ohioNote: "OAC 4101:3-9-01 Section 903.1.1 replaces base 2021 IPC 6 inches with 12 inches (304.8 mm) above the roof.",
+      ohioNote: "Ohio specifies 12 inches above the roof for an unprotected open vent terminal.",
       difficulty: "core",
       tags: ["isometric", "vent-terminal", "ohio-amendment", "section-903.1.1"],
       question: "The isometric shows an open vent stack terminating through a standard pitched roof in Columbus, Ohio (not used as a promenade). Under the 2024 Ohio Plumbing Code (OAC 4101:3-9-01 Section 903.1.1), what minimum height must the vent extend above the roof?",
@@ -1221,7 +1216,7 @@
         "24 inches (610 mm)"
       ],
       correct: 2,
-      explanation: "While base 2021 IPC Section 903.1.1 allows 6 inches above a roof, Ohio amends Section 903.1.1 in OAC 4101:3-9-01 to require open vent pipes extending through a roof to terminate at least 12 inches (304.8 mm) above the roof.",
+      explanation: "Ohio fills in the local dimension in IPC Section 903.1.1 with 12 inches (304.8 mm). The model provision leaves this value for local adoption. Different rules apply near an occupiable roof area.",
       reference: "2024 OPC (OAC 4101:3-9-01) Section 903.1.1",
       diagram: {
         template: "vent-elevation",
@@ -1233,7 +1228,7 @@
           targetLabel: "Min Ohio Extension Above Roof: ?",
           solvedLabel: "12 in. (304.8 mm) Min (Ohio OAC 4101:3-9-01)"
         },
-        solutionLabels: ["Ohio OPC 903.1.1 = 12 in. Min (vs. 6 in. Base IPC)"]
+        solutionLabels: ["Ohio 903.1.1: 12 in. minimum above roof"]
       }
     },
 
@@ -1698,18 +1693,13 @@
       subtopic: "Ohio §301.6 Sump Pump DFU Exclusion (Oct 2025)",
       codeEdition: "2024 OPC (OAC 4101:3-7-01)",
       ohioAmendment: true,
-      ohioNote: "OAC 4101:3-7-01 Section 709.3 (Oct 15, 2025 update) exempts §301.6 elevator/clear-water sump pump DFUs from building drain sizing.",
+      ohioNote: "The Ohio exception applies specifically to Section 301.6 waste discharge.",
       difficulty: "advanced",
       tags: ["isometric", "ohio-amendment", "sump-pump", "dfu", "section-709.3"],
-      question: "The isometric shows an Ohio commercial building drain carrying 150 DFU from gravity sanitary fixtures plus a 30 GPM §301.6 clear-water/elevator sump pump discharge (60 DFU at 2 DFU/GPM under base IPC 709.3). Under the Ohio Plumbing Code (OAC 4101:3-7-01 Section 709.3), what total DFU load sizes the gravity building drain?",
-      options: [
-        "150 DFU — Ohio §709.3 excludes sump pump DFUs from drain sizing",
-        "180 DFU — only 1 DFU per GPM applies to sump pump discharges",
-        "210 DFU — 150 DFU gravity plus 60 DFU sump load must be summed",
-        "240 DFU — sump pumps automatically double the gravity fixture load"
-      ],
+      question: "The diagram shows 150 DFU from gravity fixtures and 30 GPM from an elevator sump covered by Section 301.6. Assuming an approved discharge, what DFU total results after applying the Ohio Section 709.3 exception?",
+      options: ["150 DFU. The Section 301.6 discharge is excluded from this calculation.","180 DFU — only 1 DFU per GPM applies to sump pump discharges","210 DFU — 150 DFU gravity plus 60 DFU sump load must be summed","240 DFU — sump pumps automatically double the gravity fixture load"],
       correct: 0,
-      explanation: "Under Ohio Plumbing Code OAC 4101:3-7-01 Section 709.3 (including the Oct 15, 2025 BBS update), the GPM-to-DFU rule (2 DFU/GPM) does NOT apply to §301.6 / clear-water sump pump discharges for building drain sizing (unlike sanitary sewage ejectors serving plumbing fixtures under §712). Thus the building drain is sized on the 150 DFU gravity load (allowing a 4-in. pipe at 1/4 in/ft rather than 5 in.).",
+      explanation: "Ohio excludes the specified Section 301.6 discharge from the Section 709.3 flow conversion. Do not add 30 × 2 DFU here. The gravity load stays at 150 DFU. This is not a general exclusion for sump pumps.",
       reference: "2024 OPC Section 709.3 (OAC 4101:3-7-01)",
       diagram: {
         template: "building-drain",
@@ -1718,12 +1708,12 @@
         params: {
           showSump: true,
           loadLabel: "Gravity Fixtures = 150 DFU",
-          sumpLabel: "30 GPM Clear-Water Sump (Base IPC = 60 DFU)",
+          sumpLabel: "30 GPM elevator sump (301.6)",
           slope: "1/4 in/ft",
           targetLabel: "Ohio Building Drain Design Load: ?",
-          solvedLabel: "150 DFU (Ohio 709.3 Excludes Sump DFU)"
+          solvedLabel: "150 DFU (301.6 exception)"
         },
-        solutionLabels: ["Ohio 709.3 Excludes Sump Pump DFU -> Design Load = 150 DFU"]
+        solutionLabels: ["Section 301.6 discharge excluded: 150 DFU"]
       }
     },
     {

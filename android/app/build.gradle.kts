@@ -36,11 +36,9 @@ android {
                 ?: "../keystore/ohio-plumbing-release.jks"
             storeFile = file(storeFilePath)
             storePassword = keystoreProperties.getProperty("storePassword")
-                ?: "ohio-plumbing-local-release"
             keyAlias = keystoreProperties.getProperty("keyAlias")
                 ?: "ohio-plumbing-key"
             keyPassword = keystoreProperties.getProperty("keyPassword")
-                ?: "ohio-plumbing-local-release"
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true

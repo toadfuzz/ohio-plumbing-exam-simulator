@@ -541,18 +541,13 @@ window.QUESTION_BANKS.ohioAmendments = [
     subtopic: "Sump Pump DFU Exclusion (Oct 2025)",
     codeEdition: "2024 OPC (OAC 4101:3, Oct 2025)",
     ohioAmendment: true,
-    ohioNote: "OAC 4101:3-7-01 §709.3 exempts §301.6 discharges and clarifies (Oct 15, 2025) that DFUs for sump pumps (subsoil/clear-water) do not contribute toward sanitary building drain sizing.",
+    ohioNote: "The exception depends on the source of the discharge, not just the presence of a sump pump.",
     difficulty: "advanced",
     tags: ["ohio-amendment", "section-709.3", "sump-pump", "dfu", "oct-2025"],
-    question: "Under OAC 4101:3-7-01 Section 709.3 (clarified October 15, 2025), how are clear-water sump pump GPM discharges treated when calculating sanitary building drain DFU sizing?",
-    options: [
-      "Multiplied by 2 DFU/GPM and added to the building drain",
-      "Multiplied by 4 DFU/GPM and added to the building drain",
-      "Exempted under §301.6/§709.3 — not added to building drain",
-      "Doubles the required building drain pipe diameter"
-    ],
+    question: "In Ohio, does the 2 DFU per GPM conversion in Section 709.3 apply to waste discharge specifically covered by Section 301.6?",
+    options: ["Multiplied by 2 DFU/GPM and added to the building drain","Multiplied by 4 DFU/GPM and added to the building drain","No. Ohio expressly excludes Section 301.6 discharge from this conversion.","Doubles the required building drain pipe diameter"],
     correct: 2,
-    explanation: "OAC 4101:3-7-01 modifies IPC Section 709.3 by adding an exception for Section 301.6 discharges, and the October 15, 2025 update explicitly clarifies that drainage fixture units for such sump pumps do not contribute toward calculating the size of the sanitary building drain.",
+    explanation: "Ohio adds a narrow exception to Section 709.3 for waste discharge related to Section 301.6. The exception does not cover every sump pump or authorize a connection to a sanitary drain.",
     reference: "OAC 4101:3-7-01 Section 709.3 (Oct 2025)"
   },
   {
