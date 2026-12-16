@@ -1,0 +1,62 @@
+{
+  "name": "ohio-plumbing-exam-simulator",
+  "productName": "Ohio Contractor Plumbing Exam Simulator",
+  "version": "2.0.0",
+  "description": "Ohio Contractor Plumbing Exam Simulator — 365+ Verified Questions, Visual SVG Isometrics, 2024 OPC (OAC 4101:3), IFGC, OSHA, Plumbing Math & Ohio Business & Law Prep",
+  "author": "Ohio Contractor Prep",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.ohio.plumbing.examsimulator",
+    "productName": "Ohio Contractor Plumbing Exam Simulator",
+    "copyright": "Copyright © 2026",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ohio Contractor Plumbing Exam Simulator",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
