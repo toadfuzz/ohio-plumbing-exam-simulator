@@ -1,20 +1,20 @@
-[![Ohio Plumbing Exam Simulator](docs/cover.svg)](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/)
+[![Ohio Plumbing Exam Simulator](docs/cover.svg)](https://toadfuzz.github.io/ohio-pluming-exam-simulator-/)
 
 <p align="center">
-  <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/"><strong>Open the simulator</strong></a> &nbsp; · &nbsp;
+  <a href="https://toadfuzz.github.io/ohio-pluming-exam-simulator-/"><strong>Open the simulator</strong></a> &nbsp; · &nbsp;
   <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/">Android &amp; Windows downloads</a> &nbsp; · &nbsp;
   <a href="docs/print-card.png">Print a 5 × 7 card</a>
 </p>
 
 ## Study for the Ohio plumbing contractor exam
 
-<a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/"><img align="right" width="152" alt="Scan to open the simulator" src="docs/install.png"></a>
+<a href="https://toadfuzz.github.io/ohio-pluming-exam-simulator-/"><img align="right" width="152" alt="Scan to open the simulator" src="docs/install.png"></a>
 
 Practice a few questions between jobs or sit down for a timed exam. Review missed answers and work through the piping diagrams with solution overlays.
 
 **380 practice questions** cover the plumbing trade (280) and Ohio Business & Law (100). The app includes 75 interactive isometrics, 7 calculators and 9 reference tables.
 
-Scan the code or [open the app](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/). No account required.
+Scan the code or [open the app](https://toadfuzz.github.io/ohio-pluming-exam-simulator-/). No account required.
 
 <br clear="right">
 
@@ -33,7 +33,7 @@ Launch the installed app online and wait for **Ready offline** before disconnect
 
 ## Found a questionable answer?
 
-[Report a correction](../../issues/new?template=question-correction.yml) with the topic, proposed answer and code edition or section. Please leave actual exam content out of reports.
+[Report a correction](https://github.com/toadfuzz/ohio-pluming-exam-simulator-/issues/new?template=question-correction.yml) with the topic, proposed answer and code edition or section. Please leave actual exam content out of reports.
 
 This independent study aid has no affiliation with OCILB or PSI. Check the current candidate bulletin and applicable Ohio amendments when choosing references.
 
@@ -50,6 +50,6 @@ python -m http.server 8080 --directory pwa
 
 Open http://localhost:8080/. Edit `src/` and build into a fresh `pwa/` directory. The checks validate question structure, selected answer keys, asset references and icons. They cannot certify every answer.
 
-**Publish web app** validates and deploys the web build to GitHub Pages on changes to the app, build scripts or deployment workflow on main. The QR host is deployed separately. **Simulator builds** produces test artifacts, including a debug APK. Use the downloads above for distribution.
+**Publish web app** validates and deploys the web build to GitHub Pages on changes to the app, build scripts or deployment workflow on main. The QR code points directly to GitHub Pages. Regenerate both images in `docs/` if the repository name changes. **Simulator builds** produces test artifacts, including a debug APK. Use the downloads above for distribution.
 
 </details>
