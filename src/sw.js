@@ -4,7 +4,7 @@
 // ============================================================
 
 const PREFIX = "ohio-plumbing:" + self.registration.scope + ":";
-const CACHE_NAME = PREFIX + "v2.1.1";
+const CACHE_NAME = PREFIX + "install-2.0.1";
 
 const PRECACHE_ASSETS = [
   "./index.html",

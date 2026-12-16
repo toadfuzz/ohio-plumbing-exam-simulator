@@ -1,0 +1,21 @@
+name: Question correction
+description: Flag an answer, explanation or diagram for review.
+title: "[Question] "
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Topic and question ID or short description
+      description: Please omit real exam content.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What does the simulator show and what should change?
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Code edition and section or supporting calculation

@@ -28,7 +28,8 @@ for (const icon of manifest.icons) {
 }
 assert(assets.includes(manifest.start_url));
 for (const [,ref] of read('index.html').toString().matchAll(/(?:src|href)="([^"]+)"/g)) assert(assets.includes('./'+ref), ref);
-worker = worker.replace('PREFIX + "v2.1.1"', 'PREFIX + "' + hash.digest('hex').slice(0,24) + '"');
+assert(/PREFIX \+ "[^"]+"/.test(worker), 'Missing cache name');
+worker = worker.replace(/PREFIX \+ "[^"]+"/, 'PREFIX + "' + hash.digest('hex').slice(0,24) + '"');
 fs.writeFileSync(path.join(out,'sw.js'),worker);
 fs.renameSync(out,'pwa');
 console.log('Validated and staged ' + assets.length + ' offline assets in pwa/');

@@ -1,6 +1,12 @@
-name: Publish Apple web app
+name: Publish web app
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/apple-pages.yml'
 permissions:
   contents: read
   pages: write
@@ -22,6 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/check-bank.cjs
       - run: node scripts/build-pwa.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

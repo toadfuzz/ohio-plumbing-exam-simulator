@@ -1,7 +1,7 @@
 {
   "name": "Ohio Contractor Plumbing Exam Simulator",
   "short_name": "Ohio Plumbing",
-  "description": "Offline-first study and exam simulator for the PSI / OCILB Ohio Plumbing Contractor & Business & Law examinations.",
+  "description": "Study for Ohio plumbing contractor exams with trade and business practice questions, isometric diagrams and calculators.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -33,5 +33,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "./index.html",
+  "lang": "en-US",
+  "categories": [
+    "education",
+    "utilities"
   ]
 }

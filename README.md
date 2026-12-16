@@ -1,40 +1,55 @@
-# Ohio Contractor Plumbing Exam Simulator (v2.0.1)
+[![Ohio Plumbing Exam Simulator](docs/cover.svg)](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/)
 
-Offline-first exam simulator and field reference for the **Ohio Construction Industry Licensing Board (OCILB) Plumbing Contractor** and **Ohio Contractor's Business & Law** exams.
+<p align="center">
+  <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/"><strong>Open the simulator</strong></a> &nbsp; · &nbsp;
+  <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/">Android &amp; Windows downloads</a> &nbsp; · &nbsp;
+  <a href="docs/print-card.png">Print a 5 × 7 card</a>
+</p>
 
-- **380 Practice Questions:** 265 OCILB Trade questions (2024 Ohio Plumbing Code `OAC 4101:3` / 2021 IPC, 2021 IFGC Fuel Gas, Plumbing Math, OSHA 29 CFR 1926) + 100 Ohio Business & Law questions (`NASCLA Ohio 4th Ed.`, `ORC 4740`, `ORC 1311`) + 15 extra high-yield OCILB items.
-- **75 Interactive Isometric SVG Diagrams:** Real-time vector schematics with solution overlays hidden during timed exams and revealed in study/review.
-- **7 Calculators & 9 Code Tables:** DFU & Pipe Sizer, Slope/Fall, Wet & Stack Vent (`§906.2 >40 ft` upsize), 45°/Rolling Offsets & Storm GPM, Trap Arm (`Table 909.1`), IFGC Gas Pipe (`Table 402.4(2)`), OSHA Trenching & OPC `Table 403.1`, plus an OCILB Exam-Day Playbook & Glossary.
-- **100% Offline:** Works without internet on Windows, Android, and iPhone/iPad.
+## Study for the Ohio plumbing contractor exam
 
----
+<a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/"><img align="right" width="152" alt="Scan to open the simulator" src="docs/install.png"></a>
 
-[Open the web app](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/) · [Download Android or Windows](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/)
+Practice a few questions between jobs or sit down for a timed exam. Review missed answers and work through the piping diagrams with solution overlays.
 
-The web app and 2.0.1 downloads include the December question corrections. This independent practice bank is not an official exam. Check current code editions and exam references. Run `node scripts/check-bank.cjs` from the repository root to check bank structure and selected answer keys.
+**380 practice questions** cover the plumbing trade (280) and Ohio Business & Law (100). The app includes 75 interactive isometrics, 7 calculators and 9 reference tables.
 
-## Install on Your Device (One Repo for All Platforms)
+Scan the code or [open the app](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/). No account required.
 
-You do **not** need separate repositories for Windows, Android, and iPhone. Everything lives in this single repository:
+<br clear="right">
 
-### Windows (PC / Laptop)
-Use the per-user x64 MSI installer on the downloads page above. Windows may warn because the file is unsigned. Export your progress first if switching from the 2.0.0 EXE. The MSI installs separately.
+## Install once and study offline
 
-### Android (Phone / Tablet)
-1. Download the APK from the downloads page above.
-2. Tap the `.apk` in your **Files** app.
-3. Follow Android’s installation prompts. If a security policy blocks installation, use the web app.
+| Device | How to install |
+| --- | --- |
+| iPhone or iPad | Open in **Safari**. Choose **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. |
+| Android | Choose **Install app** in Chrome or download the [signed APK](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/). |
+| Windows | Install from Edge or Chrome, or download the [Windows x64 MSI](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/). |
+| Other devices | Open the simulator in your browser. Choose **Install app** for available options. |
 
-### iPhone and iPad
+Launch the installed app online and wait for **Ready offline** before disconnecting. Progress stays on the device. Use the backup option in Settings before changing browsers, switching installations or clearing site data. Import your backup in the new installation.
 
-Open the hosted simulator in Safari. Tap Share → Add to Home Screen, enable Open as Web App if offered and tap Add. Launch the new icon while connected. Wait for **Ready offline** on the hub before testing in airplane mode. Use the Home Screen app consistently since Safari may keep separate progress. Export progress before removing the app or clearing site data.
+**Version 2.0.1** includes the December question corrections. The Windows MSI is unsigned and installs separately from the older EXE. The files in `dist/` are archived 2.0.0 builds.
 
-### Build from source
+## Found a questionable answer?
 
-Edit `src/`. The Apple web app needs no Xcode or Apple account. Run `node scripts/build-pwa.cjs` with Node 22 in a clean checkout. Publish the contents of the new `pwa/` folder together at one HTTPS path. The build verifies asset references and icon sizes and fingerprints the offline cache. Keep the same origin and path for updates. The native `ios/` wrapper is optional and separate.
+[Report a correction](../../issues/new?template=question-correction.yml) with the topic, proposed answer and code edition or section. Please leave actual exam content out of reports.
 
-**Actions → Simulator builds** packages the PWA, unsigned Windows EXEs and a debug APK on pushes to main or manual runs. Download each successful job's artifact from its run. The web artifact needs a hosting deployment after a change. The Android test signing key can change between runners, so back up progress before switching builds. Existing `dist/` downloads are separate from these builds.
+This independent study aid has no affiliation with OCILB or PSI. Check the current candidate bulletin and applicable Ohio amendments when choosing references.
 
-### Optional public GitHub Pages deployment
+<details>
+<summary><strong>Build and test the web app</strong></summary>
 
-If your plan supports Pages for this repository, select Settings → Pages → Source → GitHub Actions. Under Actions, run **Publish Apple web app** on main. The job publishes only the staged app and shows the install URL. All questions will be publicly readable. Repeat after web changes. Keep the repository private.
+Use Node.js 22 in a clean checkout. Python is only needed for the example local server.
+
+```sh
+node scripts/check-bank.cjs
+node scripts/build-pwa.cjs
+python -m http.server 8080 --directory pwa
+```
+
+Open http://localhost:8080/. Edit `src/` and build into a fresh `pwa/` directory. The checks validate question structure, selected answer keys, asset references and icons. They cannot certify every answer.
+
+**Publish web app** validates and deploys the web build to GitHub Pages on changes to the app, build scripts or deployment workflow on main. The QR host is deployed separately. **Simulator builds** produces test artifacts, including a debug APK. Use the downloads above for distribution.
+
+</details>

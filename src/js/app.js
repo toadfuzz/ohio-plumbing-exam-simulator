@@ -61,7 +61,6 @@
   ];
 
   const CANONICAL_LAW_ORDER = Object.keys(BUSINESS_LAW_BLUEPRINT);
-  const IOS_INSTALL_DISMISSED_KEY = "ohio_plumbing_ios_install_dismissed";
 
   // --- App State ---
   let allQuestions = [];
@@ -274,46 +273,6 @@
         // Non-fatal if iOS bridge call fails
       }
     }
-  }
-
-  function isIosSafariBrowser() {
-    if (
-      window.electronAPI ||
-      window.androidBridge ||
-      window.iosBridge ||
-      (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosBridge) ||
-      window.location.protocol === "file:" ||
-      window.location.protocol === "ohio-app:" ||
-      window.location.hostname === "appassets.androidplatform.net"
-    ) {
-      return false;
-    }
-    const isStandalone =
-      window.navigator.standalone === true ||
-      (typeof window.matchMedia === "function" && window.matchMedia("(display-mode: standalone)").matches);
-    if (isStandalone) return false;
-
-    const ua = navigator.userAgent || "";
-    const isIOSDevice =
-      /iPad|iPhone|iPod/i.test(ua) ||
-      (navigator.platform === "MacIntel" && Number(navigator.maxTouchPoints) > 1);
-    if (!isIOSDevice) return false;
-
-    return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Android/i.test(ua);
-  }
-
-  function isIosInstallBannerDismissed() {
-    try {
-      return Boolean(window.localStorage && window.localStorage.getItem(IOS_INSTALL_DISMISSED_KEY) === "1");
-    } catch {
-      return false;
-    }
-  }
-
-  function updateIosInstallBanner() {
-    const banner = $("ios-install-banner");
-    if (!banner) return;
-    banner.classList.toggle("hidden", !(isIosSafariBrowser() && !isIosInstallBannerDismissed()));
   }
 
   // --- Modals & Focus Management ---
@@ -1054,7 +1013,7 @@
   function toggleCodeHint() {
     if (!currentSession || currentSession.submitted) return;
     if (currentSession.mode === "exam-sim") {
-      showToast("Code hints are disabled during Official Timed Exam Simulations.");
+      showToast("Code hints are disabled during Timed Exam Simulations.");
       return;
     }
     hintVisible = !hintVisible;
@@ -1477,7 +1436,7 @@
     const panel = $("results-trend-panel");
     const box = $("results-trend-chart");
     $("results-trend-title").textContent = trendScope === "exam-sim"
-      ? "Official Timed Exam Readiness Trend"
+      ? "Timed Exam Readiness Trend"
       : "All-Session Score Trend";
     $("results-trend-subtitle").textContent = trendScope === "exam-sim"
       ? "Timed PSI simulations only · 70% passing threshold dashed"
@@ -1490,7 +1449,7 @@
 
     panel.classList.remove("hidden");
     if (history.length < 2) {
-      box.innerHTML = '<div class="muted" style="padding:12px 0;">Complete at least 2 Official Timed Exam Simulations to chart timed readiness separately from practice drills.</div>';
+      box.innerHTML = '<div class="muted" style="padding:12px 0;">Complete at least 2 Timed Exam Simulations to chart timed readiness separately from practice drills.</div>';
       return;
     }
 
@@ -1808,7 +1767,7 @@
     const isLaw = activeTrack === "business-law";
     $("hub-track-badge").textContent = isLaw ? "OHIO BUSINESS & LAW" : "PSI / OCILB PLUMBING TRADE";
     $("hub-edition-badge").textContent = isLaw ? "NASCLA Ohio 4th Ed · ORC 4740 / 1311" : "2024 Ohio Plumbing Code (OAC 4101:3)";
-    $("sim-card-title").textContent = isLaw ? "Official Ohio Business & Law Exam" : "Official PSI / OCILB Trade Exam";
+    $("sim-card-title").textContent = isLaw ? "Ohio Business & Law Practice Exam" : "Plumbing Trade Practice Exam";
     $("sim-card-meta").textContent = isLaw ? "50 Qs · 2:00:00 · 70% Pass" : "100 Qs · 4:00:00 · 70% Pass";
     $("sim-card-desc").textContent = isLaw
       ? "Exact 50-question, 11-domain PSI distribution covering estimating, contracts, OCILB licensing, Ohio taxes, OSHA, and Mechanics' Liens."
@@ -1816,7 +1775,6 @@
     $("trade-sim-options").classList.toggle("hidden", isLaw);
     $("card-ohio-spotlight").classList.toggle("hidden", isLaw);
     $("card-iso-trainer").classList.toggle("hidden", isLaw);
-    updateIosInstallBanner();
 
     // Resume Banner
     const activeSession = window.AppStorage.getActiveSession();
@@ -2575,19 +2533,7 @@
     window.__onIOSImportProgress = handleNativeImportPayload;
     window.__onIOSImportError = handleNativeImportError;
 
-    const dismissIosInstallBtn = $("btn-dismiss-ios-install");
-    if (dismissIosInstallBtn) {
-      dismissIosInstallBtn.addEventListener("click", () => {
-        try {
-          if (window.localStorage) {
-            window.localStorage.setItem(IOS_INSTALL_DISMISSED_KEY, "1");
-          }
-        } catch {
-          // Ignore storage quota errors
-        }
-        updateIosInstallBanner();
-      });
-    }
+
 
     // Android Hardware Back Button Handler
     window.__appHandleBack = function () {
@@ -2696,7 +2642,7 @@
       } else {
         const bpChoice = document.querySelector('input[name="trade-blueprint"]:checked')?.value || "official";
         const bp = bpChoice === "extended" ? TRADE_EXTENDED_BLUEPRINT : TRADE_OFFICIAL_BLUEPRINT;
-        const title = bpChoice === "extended" ? "Full PSI Ref Exam Sim (w/ IFGC & Math)" : "Official PSI / OCILB Trade Exam";
+        const title = bpChoice === "extended" ? "Full PSI Ref Exam Sim (w/ IFGC & Math)" : "Plumbing Trade Practice Exam";
         const qs = selectBlueprintQuestions("ocilb-trade", bp, 100);
         startSession({
           mode: "exam-sim",
@@ -3473,7 +3419,7 @@
     });
 
     const register = () => {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).then((reg) => {
         if (reg.waiting && navigator.serviceWorker.controller) {
           promptServiceWorkerUpdate(reg.waiting);
         }

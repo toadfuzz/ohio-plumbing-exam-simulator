@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Ohio Plumbing">
+  <meta name="description" content="Practice for Ohio plumbing contractor exams with 380 questions, 75 isometric diagrams, timed exams and offline study tools.">
   <title>Ohio Contractor Plumbing Exam Simulator</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -23,7 +24,7 @@
         <span class="brand-mark" aria-hidden="true">OH</span>
         <span class="brand-title">Ohio Plumbing Prep</span>
       </button>
-      <span class="version-pill" id="app-version-badge">v2.0.0</span>
+      <span class="version-pill" id="app-version-badge">v2.0.1</span>
     </div>
 
     <div class="topbar-center" id="topbar-center">
@@ -84,26 +85,11 @@
   <!-- ===================== SCREEN 1: STUDY HUB ===================== -->
   <main id="screen-hub" class="screen active">
     <div class="hub-container">
-      <!-- iOS Safari Install Tip (Mobile Safari browser only) -->
-      <div id="ios-install-banner" class="ios-install-banner hidden" role="region" aria-label="Install Web App on iOS">
-        <div class="ios-install-copy">
-          <span class="ios-install-pill">INSTALL FOR OFFLINE ACCESS</span>
-          <p class="ios-install-text">
-            Tap Safari&rsquo;s Share button
-            <svg class="ios-share-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
-            </svg>
-            and choose <strong>&ldquo;Add to Home Screen&rdquo;</strong> for full-screen offline study.
-          </p>
-        </div>
-        <button type="button" class="btn-icon" id="btn-dismiss-ios-install" aria-label="Dismiss install tip">×</button>
-      </div>
-
       <!-- Resume Session Banner -->
       <div id="resume-banner" class="resume-banner hidden" role="region" aria-label="Resume Active Session">
         <div class="resume-info">
           <span class="resume-pill">ACTIVE SESSION SAVED</span>
-          <strong id="resume-title">Official PSI / OCILB Exam Simulation</strong>
+          <strong id="resume-title">Timed Practice Exam</strong>
           <span id="resume-meta" class="muted">42/100 answered · 2:41:18 remaining</span>
         </div>
         <div class="resume-actions">
@@ -176,14 +162,14 @@
               <span class="mode-tag mode-tag-exam">TIMED SIMULATION</span>
               <span class="mode-meta" id="sim-card-meta">100 Qs · 4:00:00 · 70% Pass</span>
             </div>
-            <h3 id="sim-card-title">Official PSI / OCILB Trade Exam</h3>
+            <h3 id="sim-card-title">Plumbing Trade Practice Exam</h3>
             <p id="sim-card-desc">
               Blueprint-weighted random draw across the 9 official OCILB domains with wall-clock timer, flag review, and PSI-style option strikethrough.
             </p>
             <div class="mode-options" id="trade-sim-options">
               <label class="radio-pill">
                 <input type="radio" name="trade-blueprint" value="official" checked>
-                <span>Official 9-Domain (100 Qs)</span>
+                <span>Standard 9-Domain (100 Qs)</span>
               </label>
               <label class="radio-pill">
                 <input type="radio" name="trade-blueprint" value="extended">
@@ -533,7 +519,7 @@
       <div class="trend-panel hidden" id="results-trend-panel">
         <div class="panel-header">
           <div>
-            <h3 id="results-trend-title">Official Exam Readiness Trend</h3>
+            <h3 id="results-trend-title">Exam Readiness Trend</h3>
             <span class="muted" id="results-trend-subtitle">70% passing threshold dashed</span>
           </div>
           <div class="trend-scope-pills" id="results-trend-scope">
@@ -958,7 +944,7 @@
         <label class="setting-row">
           <div>
             <strong>Strict Exam Reference Lock</strong>
-            <span>Hide Reference &amp; Calculators drawer during Official Timed Simulations</span>
+            <span>Hide Reference &amp; Calculators drawer during Timed Simulations</span>
           </div>
           <input type="checkbox" id="setting-lock-ref">
         </label>
@@ -984,7 +970,7 @@
           <input type="file" id="import-file-input" accept=".json,application/json" class="hidden">
         </div>
         <button type="button" class="btn-secondary btn-danger-outline" id="btn-reset-progress">Reset All Study Progress &amp; History</button>
-        <p class="muted settings-version-note" id="settings-version-note">Ohio Contractor Plumbing Exam Simulator · v2.0.0 (Offline)</p>
+        <p class="muted settings-version-note" id="settings-version-note">Ohio Contractor Plumbing Exam Simulator · v2.0.1 (Offline)</p>
       </div>
     </div>
   </div>
