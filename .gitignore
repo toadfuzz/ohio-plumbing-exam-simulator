@@ -1,0 +1,22 @@
+# Dependencies & Electron build outputs
+node_modules/
+dist/
+
+# Android build artifacts & local signing keystore
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/keystore/
+*.jks
+*.keystore
+
+# iOS user state & build outputs
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/build/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.log

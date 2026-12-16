@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self';">
+  <meta name="theme-color" id="meta-theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ohio Plumbing">
+  <title>Ohio Contractor Plumbing Exam Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===================== PERSISTENT TOPBAR ===================== -->
+  <header class="app-topbar" id="app-topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-btn" id="btn-home" aria-label="Return to Study Hub">
+        <span class="brand-mark" aria-hidden="true">OH</span>
+        <span class="brand-title">Ohio Plumbing Prep</span>
+      </button>
+      <span class="version-pill" id="app-version-badge">v2.0.0</span>
+    </div>
+
+    <div class="topbar-center" id="topbar-center">
+      <!-- Track Switcher shown on Hub -->
+      <div class="track-switcher" id="track-switcher" role="tablist" aria-label="Exam Track">
+        <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="ocilb-trade">
+          OCILB Plumbing Trade
+        </button>
+        <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="business-law">
+          Ohio Business &amp; Law
+        </button>
+      </div>
+
+      <!-- Session HUD shown during Exam/Study/Flashcards -->
+      <div class="session-hud hidden" id="session-hud">
+        <div class="timer hidden" id="timer" aria-live="off">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>
+          </svg>
+          <span id="timer-display">4:00:00</span>
+        </div>
+        <span class="session-counter" id="question-counter">Question 1 of 100</span>
+        <span class="pace-pill hidden" id="pace-indicator" title="Average pace per remaining question"></span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="btn-topbar hidden" id="btn-toggle-grid" aria-expanded="false" aria-controls="grid-panel" title="Toggle Question Navigator (G)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        <span class="btn-label">Grid</span>
+      </button>
+      <button type="button" class="btn-topbar" id="btn-open-reference" aria-expanded="false" aria-controls="ref-drawer" title="Reference & Calculators (R)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        </svg>
+        <span class="btn-label">Reference &amp; Calc</span>
+      </button>
+      <button type="button" class="btn-icon" id="btn-open-shortcuts" aria-label="Keyboard Shortcuts" title="Keyboard Shortcuts (?)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </button>
+      <button type="button" class="btn-icon" id="btn-open-settings" aria-label="Settings and Backup" title="Data & Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+      </button>
+      <button type="button" class="btn-icon" id="btn-theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Toggle Theme (T)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== SCREEN 1: STUDY HUB ===================== -->
+  <main id="screen-hub" class="screen active">
+    <div class="hub-container">
+      <!-- iOS Safari Install Tip (Mobile Safari browser only) -->
+      <div id="ios-install-banner" class="ios-install-banner hidden" role="region" aria-label="Install Web App on iOS">
+        <div class="ios-install-copy">
+          <span class="ios-install-pill">INSTALL FOR OFFLINE ACCESS</span>
+          <p class="ios-install-text">
+            Tap Safari&rsquo;s Share button
+            <svg class="ios-share-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            and choose <strong>&ldquo;Add to Home Screen&rdquo;</strong> for full-screen offline study.
+          </p>
+        </div>
+        <button type="button" class="btn-icon" id="btn-dismiss-ios-install" aria-label="Dismiss install tip">×</button>
+      </div>
+
+      <!-- Resume Session Banner -->
+      <div id="resume-banner" class="resume-banner hidden" role="region" aria-label="Resume Active Session">
+        <div class="resume-info">
+          <span class="resume-pill">ACTIVE SESSION SAVED</span>
+          <strong id="resume-title">Official PSI / OCILB Exam Simulation</strong>
+          <span id="resume-meta" class="muted">42/100 answered · 2:41:18 remaining</span>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn-secondary" id="btn-discard-session">Discard</button>
+          <button type="button" class="btn-primary" id="btn-resume-session">Resume Session</button>
+        </div>
+      </div>
+
+      <!-- Empty/Error Bank Alert -->
+      <div id="bank-empty-alert" class="bank-alert hidden" role="alert">
+        No questions loaded yet. Ensure <code>src/data/questions-*.js</code> files are present.
+      </div>
+
+      <!-- Hero & Readiness Overview -->
+      <section class="hub-hero">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="badge badge-primary" id="hub-track-badge">PSI / OCILB EXAM PREP</span>
+            <span class="badge badge-ohio" id="hub-edition-badge">2024 Ohio Plumbing Code (OAC 4101:3)</span>
+          </div>
+          <h1 id="hub-title">Ohio Plumbing Contractor Exam Simulator</h1>
+          <p id="hub-subtitle" class="hero-subtitle">
+            Aligned with 2024 OPC (2021 IPC + Ohio amendments), 2021 IFGC, OSHA 29 CFR 1926, and Ohio Business &amp; Law.
+          </p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <span class="kpi-label">Overall Mastery</span>
+            <strong class="kpi-value" id="kpi-mastery">0%</strong>
+            <span class="kpi-sub" id="kpi-mastery-sub">70% required to pass</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Exams Passed</span>
+            <strong class="kpi-value" id="kpi-exams-passed">0</strong>
+            <span class="kpi-sub" id="kpi-exams-total">0 sims completed</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Bank Coverage</span>
+            <strong class="kpi-value" id="kpi-coverage">0 / 0</strong>
+            <span class="kpi-sub" id="kpi-accuracy-sub">Accuracy: —</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Study Decks</span>
+            <strong class="kpi-value" id="kpi-decks">0 / 0</strong>
+            <span class="kpi-sub">Missed · Bookmarked</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode Launchers -->
+      <section class="hub-section" aria-label="Study and Exam Modes">
+        <div class="section-head">
+          <div>
+            <h2>Exam &amp; Study Modes</h2>
+            <span class="section-hint" id="hub-bank-counts">Loading question bank...</span>
+          </div>
+          <button type="button" class="btn-secondary btn-explorer-trigger" id="btn-open-explorer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Explore Question Bank</span>
+          </button>
+        </div>
+
+        <div class="modes-grid">
+          <!-- Primary PSI Exam Simulation Card -->
+          <article class="mode-card mode-card-featured">
+            <div class="mode-card-top">
+              <span class="mode-tag mode-tag-exam">TIMED SIMULATION</span>
+              <span class="mode-meta" id="sim-card-meta">100 Qs · 4:00:00 · 70% Pass</span>
+            </div>
+            <h3 id="sim-card-title">Official PSI / OCILB Trade Exam</h3>
+            <p id="sim-card-desc">
+              Blueprint-weighted random draw across the 9 official OCILB domains with wall-clock timer, flag review, and PSI-style option strikethrough.
+            </p>
+            <div class="mode-options" id="trade-sim-options">
+              <label class="radio-pill">
+                <input type="radio" name="trade-blueprint" value="official" checked>
+                <span>Official 9-Domain (100 Qs)</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="trade-blueprint" value="extended">
+                <span>Full Ref + IFGC &amp; Math/OSHA (100 Qs)</span>
+              </label>
+            </div>
+            <button type="button" class="btn-primary btn-full" id="btn-start-sim">Start Exam Simulation</button>
+          </article>
+
+          <!-- Topic / Category Drill -->
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <span class="mode-tag">TARGETED DRILL</span>
+              <span class="mode-meta">Custom Domains &amp; Count</span>
+            </div>
+            <h3>Topic &amp; Domain Drill</h3>
+            <p>Select one or more exam domains, choose question count, and practice with instant code explanations.</p>
+            <div class="drill-controls">
+              <div class="drill-select-row">
+                <label>
+                  <span>Questions</span>
+                  <select id="drill-count-select">
+                    <option value="10">10 Qs</option>
+                    <option value="25" selected>25 Qs</option>
+                    <option value="50">50 Qs</option>
+                    <option value="all">All Matching</option>
+                  </select>
+                </label>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="drill-immediate-check" checked>
+                  <span>Instant Feedback</span>
+                </label>
+              </div>
+              <div class="domain-chips" id="drill-domain-chips"></div>
+            </div>
+            <button type="button" class="btn-primary btn-full" id="btn-start-drill">Start Topic Drill</button>
+          </article>
+
+          <!-- Weakest Area & Missed Remediation -->
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <span class="mode-tag mode-tag-warn">ADAPTIVE REMEDIATION</span>
+              <span class="mode-meta" id="missed-count-meta">0 in missed queue</span>
+            </div>
+            <h3>Weakest Areas &amp; Missed Deck</h3>
+            <p>Focus on domains under 75% mastery or clear your missed-question deck (graduates after 2 consecutive correct answers).</p>
+            <div class="mode-btn-stack">
+              <button type="button" class="btn-primary btn-full" id="btn-start-weakest">Drill Weakest Areas (25 Qs)</button>
+              <button type="button" class="btn-secondary btn-full" id="btn-start-missed">Remediate Missed Questions</button>
+              <button type="button" class="btn-secondary btn-full" id="btn-start-bookmarked">Drill Bookmarked Deck</button>
+            </div>
+          </article>
+
+          <!-- Ohio Amendments Spotlight -->
+          <article class="mode-card" id="card-ohio-spotlight">
+            <div class="mode-card-top">
+              <span class="mode-tag mode-tag-ohio">OHIO OAC 4101:3</span>
+              <span class="mode-meta" id="ohio-count-meta">0 Ohio-specific Qs</span>
+            </div>
+            <h3>Ohio-Amendment Spotlight</h3>
+            <p>Master every place 2024 OPC modifies or deletes Base 2021 IPC: 12&quot; roof vents, §312.2.2 air tests, §305.3 sleeves, §709.3 sumps, &amp; boiler limits.</p>
+            <div class="drill-select-row">
+              <label>
+                <span>Length</span>
+                <select id="ohio-count-select">
+                  <option value="15">15 Qs</option>
+                  <option value="30" selected>30 Qs</option>
+                  <option value="all">All Ohio Qs</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="btn-primary btn-full" id="btn-start-ohio">Start Ohio Spotlight</button>
+          </article>
+
+          <!-- Isometric & Sizing Math Trainer -->
+          <article class="mode-card" id="card-iso-trainer">
+            <div class="mode-card-top">
+              <span class="mode-tag">VISUAL SVG + MATH</span>
+              <span class="mode-meta" id="iso-count-meta">75+ visual &amp; math Qs</span>
+            </div>
+            <h3>Isometric &amp; Sizing Trainer</h3>
+            <p>Practice reading 30° isometric plumbing risers, DFU/WSFU loads, wet/circuit vents, slopes, and Lee Smith offsets with SVG overlays.</p>
+            <div class="mode-btn-stack">
+              <button type="button" class="btn-primary btn-full" id="btn-start-iso">Launch Isometric &amp; Math Trainer</button>
+              <button type="button" class="btn-secondary btn-full" id="btn-start-ifgc-osha">IFGC &amp; OSHA Safety Track</button>
+            </div>
+          </article>
+
+          <!-- Flashcards / Code Section Match -->
+          <article class="mode-card">
+            <div class="mode-card-top">
+              <span class="mode-tag">ACTIVE RECALL</span>
+              <span class="mode-meta">Space to Flip · 1–3 Rate</span>
+            </div>
+            <h3>Flashcards &amp; Code Match</h3>
+            <p>Rapid-fire active recall for IPC/OPC section numbers, table limits, frost depths, OSHA trench rules, and Ohio lien deadlines.</p>
+            <div class="drill-select-row">
+              <label>
+                <span>Deck</span>
+                <select id="flashcard-deck-select">
+                  <option value="all">All Track Cards (30)</option>
+                  <option value="due">Due / Weak Cards (Leitner)</option>
+                  <option value="ohio">Ohio Amendments Only</option>
+                  <option value="isometric">Isometrics &amp; Sizing</option>
+                  <option value="bookmarked">Bookmarked Cards</option>
+                  <option value="missed">Missed Cards</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="btn-primary btn-full" id="btn-start-flashcards">Open Flashcard Deck</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Domain Mastery & Recent History -->
+      <section class="hub-analytics-grid" aria-label="Progress and History">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Domain Mastery Breakdown</h3>
+            <span class="muted">70% target line</span>
+          </div>
+          <div id="hub-domain-mastery" class="domain-mastery-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Recent Attempts</h3>
+            <span class="muted" id="history-count-label">0 sessions</span>
+          </div>
+          <div id="hub-history-list" class="history-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== SCREEN 2: EXAM / STUDY WORKSPACE ===================== -->
+  <section id="screen-exam" class="screen" aria-label="Exam Workspace">
+    <div class="workspace-shell" id="workspace-shell">
+      <div class="exam-content">
+        <div class="question-area">
+          <div class="question-header">
+            <div class="question-badges">
+              <span class="mode-pill" id="session-mode-badge">Exam Simulation</span>
+              <span class="category-tag" id="category-tag">General Knowledge</span>
+              <span class="ohio-badge hidden" id="ohio-badge">OHIO AMENDMENT</span>
+              <span class="edition-tag" id="code-edition-tag">2024 OPC / 2021 IPC</span>
+            </div>
+            <div class="question-actions">
+              <button type="button" class="btn-action hidden" id="btn-hint" aria-pressed="false" title="Show Code &amp; Formula Hint (H)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0012 2z"/>
+                </svg>
+                <span id="btn-hint-label">Code Hint</span>
+              </button>
+              <button type="button" class="btn-action" id="btn-bookmark" aria-pressed="false" title="Bookmark to Study Deck (S)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                </svg>
+                <span id="btn-bookmark-label">Bookmark</span>
+              </button>
+              <button type="button" class="btn-flag" id="btn-flag" aria-pressed="false" title="Flag for Review (F)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span id="btn-flag-label">Flag</span>
+              </button>
+            </div>
+          </div>
+
+          <h2 class="question-text" id="question-text"></h2>
+
+          <!-- Practice Code Hint Callout -->
+          <div id="hint-callout" class="hint-callout hidden" aria-live="polite">
+            <div class="hint-callout-head">
+              <strong>Codebook &amp; Formula Hint</strong>
+              <span class="muted" id="hint-subtopic"></span>
+            </div>
+            <p id="hint-text"></p>
+          </div>
+
+          <!-- Isometric Visual Diagram Area -->
+          <div id="iso-container" class="iso-container hidden">
+            <div class="iso-toolbar">
+              <span class="iso-title" id="iso-title">Isometric Schematic</span>
+              <div class="iso-toolbar-actions">
+                <button type="button" class="btn-chip hidden" id="btn-iso-reveal" aria-pressed="false">
+                  Reveal Solution Overlay
+                </button>
+                <button type="button" class="btn-chip" id="btn-iso-zoom">
+                  Zoom Diagram
+                </button>
+              </div>
+            </div>
+            <div id="iso-diagram-box" class="iso-diagram-box"></div>
+          </div>
+
+          <!-- Options Group -->
+          <div class="options-list" id="options-list" role="group" aria-labelledby="question-text"></div>
+          <p class="option-hint muted">
+            <span class="hint-desktop">Tip: Press <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · Right-click or <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>4</kbd> to cross out options</span>
+            <span class="hint-mobile">Tip: Tap an option to select · Tap the strikethrough icon on the right to cross out choices</span>
+          </p>
+
+          <!-- Immediate Feedback Panel (Study Modes) -->
+          <div id="immediate-feedback" class="immediate-feedback hidden" aria-live="polite">
+            <div class="feedback-header" id="feedback-header"></div>
+            <p class="feedback-explanation" id="feedback-explanation"></p>
+            <div class="ohio-callout hidden" id="feedback-ohio-note">
+              <strong>Ohio OPC Amendment Note:</strong>
+              <span id="feedback-ohio-text"></span>
+            </div>
+            <div class="feedback-refs" id="feedback-refs"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="exam-nav" aria-label="Question Navigation">
+          <button type="button" class="btn-secondary" id="btn-prev">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span>Previous</span>
+          </button>
+          <button type="button" class="btn-flag btn-flag-mobile" id="btn-flag-mobile" aria-pressed="false" title="Flag for Review">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+            <span id="btn-flag-mobile-label">Flag</span>
+          </button>
+          <button type="button" class="btn-submit-exam" id="btn-submit">Submit Exam</button>
+          <button type="button" class="btn-secondary" id="btn-next">
+            Next
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Question Navigator Grid Drawer/Sidebar -->
+      <aside class="grid-panel" id="grid-panel" aria-label="Question Navigator" aria-hidden="true" inert>
+        <div class="grid-panel-header">
+          <div class="grid-title-row">
+            <h3>Question Navigator</h3>
+            <button type="button" class="btn-icon-sm" id="btn-close-grid" aria-label="Close navigator">×</button>
+          </div>
+          <div class="grid-stats-bar" id="grid-stats-bar">0 answered · 0 flagged</div>
+          <div class="grid-filter-pills" id="grid-filter-pills">
+            <button type="button" class="grid-filter-pill active" data-grid-filter="all">All</button>
+            <button type="button" class="grid-filter-pill" data-grid-filter="unanswered">Unanswered</button>
+            <button type="button" class="grid-filter-pill" data-grid-filter="flagged">Flagged</button>
+            <button type="button" class="grid-filter-pill" data-grid-filter="answered">Answered</button>
+          </div>
+          <div class="grid-legend">
+            <span class="legend-item"><span class="legend-dot legend-unanswered"></span>Unanswered</span>
+            <span class="legend-item"><span class="legend-dot legend-answered"></span>Answered</span>
+            <span class="legend-item"><span class="legend-dot legend-flagged-dot"></span>Flagged</span>
+            <span class="legend-item"><span class="legend-dot legend-current"></span>Current</span>
+          </div>
+        </div>
+        <div class="question-grid" id="question-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3: FLASHCARDS ===================== -->
+  <section id="screen-flashcards" class="screen" aria-label="Flashcard Study Mode">
+    <div class="flashcard-container">
+      <div class="flashcard-topbar">
+        <button type="button" class="btn-secondary" id="btn-fc-exit">Back to Hub</button>
+        <span class="fc-counter" id="fc-counter">Card 1 of 30</span>
+        <button type="button" class="btn-action" id="btn-fc-bookmark" aria-pressed="false">Bookmark</button>
+      </div>
+
+      <div class="flashcard-card" id="flashcard-card" tabindex="0" role="button" aria-expanded="false" aria-label="Flip flashcard (Space)">
+        <div class="fc-badges">
+          <span class="category-tag" id="fc-category">Category</span>
+          <span class="ohio-badge hidden" id="fc-ohio-badge">OHIO AMENDMENT</span>
+          <span class="edition-tag" id="fc-edition">2024 OPC</span>
+          <span class="fc-box-badge" id="fc-box-badge">Box 1</span>
+        </div>
+
+        <div class="fc-front" id="fc-front">
+          <h2 id="fc-question"></h2>
+          <div id="fc-iso-front" class="iso-diagram-box hidden"></div>
+          <p class="fc-flip-hint">
+            <span class="hint-desktop">Click card or press <kbd>Space</kbd> to reveal answer &amp; code citation</span>
+            <span class="hint-mobile">Tap card to reveal answer &amp; code citation</span>
+          </p>
+        </div>
+
+        <div class="fc-back hidden" id="fc-back">
+          <div class="fc-answer-box">
+            <span class="fc-answer-label">Correct Answer</span>
+            <strong id="fc-answer"></strong>
+          </div>
+          <div id="fc-iso-back" class="iso-diagram-box hidden"></div>
+          <p class="fc-explanation" id="fc-explanation"></p>
+          <div class="ohio-callout hidden" id="fc-ohio-note">
+            <strong>Ohio Code Note:</strong> <span id="fc-ohio-text"></span>
+          </div>
+          <span class="ref-tag" id="fc-reference"></span>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button type="button" class="btn-secondary" id="btn-fc-prev">Previous</button>
+        <div class="fc-rate-group">
+          <button type="button" class="btn-rate btn-rate-again" data-fc-rate="again">1 · Again</button>
+          <button type="button" class="btn-rate btn-rate-hard" data-fc-rate="hard">2 · Hard</button>
+          <button type="button" class="btn-rate btn-rate-good" data-fc-rate="got-it">3 · Got It</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-fc-next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 4: RESULTS & ANALYTICS ===================== -->
+  <section id="screen-results" class="screen" aria-labelledby="results-screen-heading">
+    <div class="results-container">
+      <h2 class="sr-only" id="results-screen-heading">Exam Results and Review</h2>
+      <div class="results-topbar-actions">
+        <button type="button" class="btn-secondary" id="btn-results-hub">Back to Study Hub</button>
+        <div class="results-action-group">
+          <button type="button" class="btn-secondary hidden" id="btn-drill-weakest-results">Drill Weakest Domains</button>
+          <button type="button" class="btn-primary" id="btn-retake-exam">Retake Same Mode</button>
+        </div>
+      </div>
+
+      <div class="results-header" id="results-header">
+        <div class="result-badge" id="result-badge">PASS</div>
+        <div class="result-score" id="result-score">85%</div>
+        <div class="result-detail" id="result-detail">85 out of 100 correct</div>
+        <div class="result-meta-row">
+          <span id="result-time">Time used: 2:15:30</span>
+          <span id="result-pace">Avg pace: 81s / question</span>
+          <span id="result-threshold">Passing score: 70%</span>
+        </div>
+      </div>
+
+      <!-- Personalized Study Prescription -->
+      <div class="prescription-panel hidden" id="results-prescription">
+        <div class="panel-header">
+          <h3>Personalized Study Prescription</h3>
+          <button type="button" class="btn-chip" id="btn-start-prescription">Drill Priority Gaps</button>
+        </div>
+        <div id="results-prescription-body" class="prescription-body"></div>
+      </div>
+
+      <!-- Attempt Trend Sparkline (shown when history >= 2) -->
+      <div class="trend-panel hidden" id="results-trend-panel">
+        <div class="panel-header">
+          <div>
+            <h3 id="results-trend-title">Official Exam Readiness Trend</h3>
+            <span class="muted" id="results-trend-subtitle">70% passing threshold dashed</span>
+          </div>
+          <div class="trend-scope-pills" id="results-trend-scope">
+            <button type="button" class="calc-pill active" data-trend-scope="exam-sim">Timed Exam Sims</button>
+            <button type="button" class="calc-pill" data-trend-scope="all">All Sessions</button>
+          </div>
+        </div>
+        <div id="results-trend-chart" class="trend-chart"></div>
+      </div>
+
+      <!-- Domain Breakdown -->
+      <div class="category-breakdown">
+        <div class="panel-header">
+          <h3>Domain Performance Breakdown</h3>
+          <span class="muted">Click any domain to drill it</span>
+        </div>
+        <div class="breakdown-grid" id="breakdown-grid"></div>
+      </div>
+
+      <!-- Review Filters -->
+      <div class="review-toolbar">
+        <div class="review-filters" id="review-filters">
+          <button type="button" class="filter-btn active" data-review-filter="all">Show All</button>
+          <button type="button" class="filter-btn" data-review-filter="incorrect">Incorrect Only</button>
+          <button type="button" class="filter-btn" data-review-filter="flagged">Flagged</button>
+          <button type="button" class="filter-btn" data-review-filter="unanswered">Unanswered</button>
+          <button type="button" class="filter-btn" data-review-filter="ohio">Ohio Amendments</button>
+        </div>
+        <div class="review-search-row">
+          <select id="review-domain-filter" aria-label="Filter review by domain">
+            <option value="all">All Domains</option>
+          </select>
+          <input type="search" id="review-search" placeholder="Search review text or code section..." aria-label="Search reviewed questions">
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== REFERENCE & CALCULATORS DRAWER ===================== -->
+  <aside id="ref-drawer" class="ref-drawer" aria-label="Plumbing Reference and Calculators" aria-hidden="true" inert>
+    <div class="ref-drawer-header">
+      <div>
+        <h2>Reference &amp; Calculators</h2>
+        <span class="muted">2024 Ohio Plumbing Code (OAC 4101:3) &amp; 2021 IPC</span>
+      </div>
+      <button type="button" class="btn-icon" id="btn-close-reference" aria-label="Close Reference Drawer">×</button>
+    </div>
+
+    <div id="ref-locked-notice" class="ref-locked-notice hidden">
+      <strong>Strict Exam Lock Enabled</strong>
+      <p>Reference drawer is locked during timed exam simulations. Disable &ldquo;Strict Exam Lock&rdquo; in Settings for open-book practice.</p>
+    </div>
+
+    <div id="ref-drawer-body" class="ref-drawer-body">
+      <div class="ref-tabs" role="tablist" aria-label="Reference sections">
+        <button type="button" class="ref-tab active" role="tab" aria-selected="true" data-ref-tab="calculators">Calculators</button>
+        <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="tables">Code Tables</button>
+        <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="ohio">Ohio vs IPC</button>
+        <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="index">Code Index</button>
+        <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-tab="playbook">Exam Guide</button>
+      </div>
+
+      <!-- TAB 1: CALCULATORS -->
+      <div class="ref-panel active" id="ref-tab-calculators">
+        <div class="calc-subtabs">
+          <button type="button" class="calc-pill active" data-calc="dfu">DFU &amp; Pipe Size</button>
+          <button type="button" class="calc-pill" data-calc="slope">Slope &amp; Fall</button>
+          <button type="button" class="calc-pill" data-calc="vent">Wet &amp; Stack Vent</button>
+          <button type="button" class="calc-pill" data-calc="math">Offsets, Head &amp; Storm</button>
+          <button type="button" class="calc-pill" data-calc="trap">Trap Arm (909.1)</button>
+          <button type="button" class="calc-pill" data-calc="gas">Gas Pipe (IFGC)</button>
+          <button type="button" class="calc-pill" data-calc="trench">Trench &amp; Table 403.1</button>
+        </div>
+
+        <!-- Calc 1: DFU & Drain Sizing -->
+        <div class="calc-pane active" id="calc-pane-dfu">
+          <div class="calc-grid-inputs" id="calc-dfu-fixtures"></div>
+          <div class="calc-row-2">
+            <label>
+              <span>Application (Table 710.1)</span>
+              <select id="calc-dfu-app">
+                <option value="building-drain">Building Drain / Sewer — Table 710.1(1)</option>
+                <option value="horizontal-branch">Horizontal Fixture Branch — Table 710.1(2)</option>
+                <option value="branch-interval">Single Branch Interval — Table 710.1(2)</option>
+                <option value="stack-3-or-less">Soil/Waste Stack (≤3 Intervals) — Table 710.1(2)</option>
+                <option value="stack-over-3">Soil/Waste Stack (&gt;3 Intervals) — Table 710.1(2)</option>
+              </select>
+            </label>
+            <label>
+              <span>Slope (Building Drain)</span>
+              <select id="calc-dfu-slope">
+                <option value="1/4" selected>1/4 in/ft (Standard)</option>
+                <option value="1/8">1/8 in/ft</option>
+                <option value="1/2">1/2 in/ft</option>
+                <option value="1/16">1/16 in/ft (8&quot;+ only)</option>
+              </select>
+            </label>
+          </div>
+          <div class="calc-row-2">
+            <label>
+              <span>Or Enter Direct DFU Load</span>
+              <input type="number" id="calc-dfu-override" min="0" step="0.5" placeholder="Use fixture sum above">
+            </label>
+            <label class="checkbox-inline calc-wc-check">
+              <input type="checkbox" id="calc-dfu-has-wc">
+              <span>Serves Water Closet (min 3&quot;)</span>
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-dfu-result"></div>
+        </div>
+
+        <!-- Calc 2: Slope & Grade -->
+        <div class="calc-pane" id="calc-pane-slope">
+          <div class="calc-row-2">
+            <label>
+              <span>Horizontal Run Length (ft)</span>
+              <input type="number" id="calc-slope-run" value="60" min="0" step="1">
+            </label>
+            <label>
+              <span>Pitch (inches per foot)</span>
+              <select id="calc-slope-pitch">
+                <option value="1/16">1/16 in/ft (0.52%)</option>
+                <option value="1/8">1/8 in/ft (1.04%)</option>
+                <option value="1/4" selected>1/4 in/ft (2.08%)</option>
+                <option value="1/2">1/2 in/ft (4.17%)</option>
+              </select>
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-slope-result"></div>
+        </div>
+
+        <!-- Calc 3: Wet & Stack Vent -->
+        <div class="calc-pane" id="calc-pane-vent">
+          <div class="calc-row-2">
+            <label>
+              <span>Wet-Vented Liquid DFU (Table 912.3)</span>
+              <input type="number" id="calc-vent-wet-dfu" value="3" min="0" max="12" step="0.5">
+            </label>
+            <label>
+              <span>Soil/Waste Stack Size (in)</span>
+              <select id="calc-vent-stack-size">
+                <option value="1-1/4">1-1/4&quot;</option>
+                <option value="1-1/2">1-1/2&quot;</option>
+                <option value="2">2&quot;</option>
+                <option value="2-1/2">2-1/2&quot;</option>
+                <option value="3" selected>3&quot;</option>
+                <option value="4">4&quot;</option>
+                <option value="5">5&quot;</option>
+                <option value="6">6&quot;</option>
+              </select>
+            </label>
+          </div>
+          <div class="calc-row-2">
+            <label>
+              <span>Total Stack DFU (Table 906.1)</span>
+              <input type="number" id="calc-vent-stack-dfu" value="50" min="0" max="1900">
+            </label>
+            <label>
+              <span>Developed Vent Length (ft)</span>
+              <input type="number" id="calc-vent-length" value="40" min="0" max="1040">
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-vent-result"></div>
+        </div>
+
+        <!-- Calc 4: Pipefitting Offsets, Head & Storm -->
+        <div class="calc-pane" id="calc-pane-math">
+          <label>
+            <span>Formula Mode</span>
+            <select id="calc-math-mode">
+              <option value="offset45">45° Pipe Offset (Travel = Offset × 1.414)</option>
+              <option value="rolling">45° Rolling Offset (√(Roll² + Rise²) × 1.414)</option>
+              <option value="head">Static Head / Pressure (0.433 psi/ft &amp; 2.31 ft/psi)</option>
+              <option value="storm-gpm">Storm Roof Flow &amp; Leader (GPM = 0.0104 × A × R)</option>
+            </select>
+          </label>
+          <div id="calc-math-inputs" class="calc-dynamic-inputs"></div>
+          <div class="calc-result-card" id="calc-math-result"></div>
+        </div>
+
+        <!-- Calc 5: Trap Arm Max Length (Table 909.1) -->
+        <div class="calc-pane" id="calc-pane-trap">
+          <div class="calc-row-2">
+            <label>
+              <span>Fixture Trap / Drain Size (in)</span>
+              <select id="calc-trap-size">
+                <option value="1-1/4">1-1/4&quot;</option>
+                <option value="1-1/2" selected>1-1/2&quot;</option>
+                <option value="2">2&quot;</option>
+                <option value="3">3&quot;</option>
+                <option value="4">4&quot;</option>
+              </select>
+            </label>
+            <label>
+              <span>Fixture Drain Slope</span>
+              <select id="calc-trap-slope">
+                <option value="1/4" selected>1/4 in/ft</option>
+                <option value="1/8">1/8 in/ft (3&quot;+ only)</option>
+              </select>
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-trap-result"></div>
+        </div>
+
+        <!-- Calc 6: Fuel Gas Pipe Sizing (2021 IFGC Table 402.4(2)) -->
+        <div class="calc-pane" id="calc-pane-gas">
+          <div class="calc-row-2">
+            <label>
+              <span>Longest Gas Run Length (ft)</span>
+              <input type="number" id="calc-gas-length" value="50" min="1" max="500" step="5">
+            </label>
+            <label>
+              <span>Total Appliance Load (BTU/hr)</span>
+              <input type="number" id="calc-gas-btu" value="150000" min="0" step="5000">
+            </label>
+          </div>
+          <div class="calc-row-2">
+            <label>
+              <span>Gas Heating Value (BTU/cu ft)</span>
+              <input type="number" id="calc-gas-hv" value="1000" min="500" step="50">
+            </label>
+            <label>
+              <span>Piping Material</span>
+              <select id="calc-gas-material">
+                <option value="sch40" selected>Schedule 40 Black Steel (0.5&quot; WC drop)</option>
+                <option value="csst">CSST Reference (Bond w/ 6 AWG Cu)</option>
+              </select>
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-gas-result"></div>
+        </div>
+
+        <!-- Calc 7: OSHA Trenching & OPC Table 403.1 Fixtures -->
+        <div class="calc-pane" id="calc-pane-trench">
+          <div class="calc-row-2">
+            <label>
+              <span>Trench Depth (ft)</span>
+              <input type="number" id="calc-trench-depth" value="6" min="0" max="20" step="0.5">
+            </label>
+            <label>
+              <span>Bottom Width (ft)</span>
+              <input type="number" id="calc-trench-width" value="3" min="1" max="20" step="0.5">
+            </label>
+          </div>
+          <div class="calc-row-2">
+            <label>
+              <span>OSHA Soil Type</span>
+              <select id="calc-trench-soil">
+                <option value="ROCK">Stable Rock (Vertical 90°)</option>
+                <option value="A">Type A (Cohesive Clay · 3/4:1 / 53°)</option>
+                <option value="B" selected>Type B (Silt / Loam · 1:1 / 45°)</option>
+                <option value="C">Type C (Granular Sand · 1.5:1 / 34°)</option>
+              </select>
+            </label>
+            <label>
+              <span>Building Area (sq ft · Ohio &lt;100 rule)</span>
+              <input type="number" id="calc-fix-sqft" value="2500" min="0" step="50">
+            </label>
+          </div>
+          <div class="calc-row-2">
+            <label>
+              <span>Occupancy (OPC Table 403.1)</span>
+              <select id="calc-fix-occupancy">
+                <option value="B" selected>Group B — Business (Office)</option>
+                <option value="M">Group M — Mercantile (Retail)</option>
+                <option value="A-2-restaurant">Group A-2 — Restaurant</option>
+                <option value="A-2-bar">Group A-2 — Bar / Tavern / Nightclub</option>
+                <option value="E">Group E — Educational</option>
+                <option value="F">Group F — Factory / Industrial</option>
+                <option value="R-2">Group R-2 — Apartment Units</option>
+              </select>
+            </label>
+            <label>
+              <span>Occupants (or Dwelling Units for R-2)</span>
+              <input type="number" id="calc-fix-occupants" value="40" min="1" step="1">
+            </label>
+          </div>
+          <div class="calc-result-card" id="calc-trench-result"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUICK REFERENCE TABLES -->
+      <div class="ref-panel" id="ref-tab-tables">
+        <div class="calc-subtabs" id="ref-table-selector">
+          <button type="button" class="calc-pill active" data-table="dfu">709.1 DFU</button>
+          <button type="button" class="calc-pill" data-table="drain">710.1(1) Drain</button>
+          <button type="button" class="calc-pill" data-table="branch">710.1(2) Branch/Stack</button>
+          <button type="button" class="calc-pill" data-table="wetVent">912.3 Wet Vent</button>
+          <button type="button" class="calc-pill" data-table="trapArm">909.1 Trap Arm</button>
+          <button type="button" class="calc-pill" data-table="stackVent">906.1 Stack Vent</button>
+          <button type="button" class="calc-pill" data-table="storm">1106.2 Storm</button>
+          <button type="button" class="calc-pill" data-table="gas">IFGC 402.4(2)</button>
+          <button type="button" class="calc-pill" data-table="lienTimeline">ORC 1311 Liens</button>
+        </div>
+        <div id="ref-table-content" class="ref-table-scroll"></div>
+      </div>
+
+      <!-- TAB 3: OHIO VS BASE IPC -->
+      <div class="ref-panel" id="ref-tab-ohio">
+        <input type="search" id="ref-ohio-search" placeholder="Filter Ohio OAC 4101:3 amendments..." aria-label="Search Ohio amendments">
+        <div id="ref-ohio-list" class="ref-cards-list"></div>
+      </div>
+
+      <!-- TAB 4: CODE SECTION INDEX -->
+      <div class="ref-panel" id="ref-tab-index">
+        <input type="search" id="ref-index-search" placeholder="Search IPC / OPC / IFGC / OSHA / ORC section..." aria-label="Search code section index">
+        <div id="ref-index-list" class="ref-cards-list"></div>
+      </div>
+
+      <!-- TAB 5: EXAM PLAYBOOK, TABBING & FORMULAS -->
+      <div class="ref-panel" id="ref-tab-playbook">
+        <div id="ref-playbook-content" class="ref-cards-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MODALS ===================== -->
+  <!-- Submit / Abandon Confirmation Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal">
+      <h3 id="modal-title">Submit Exam?</h3>
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn-primary btn-danger" id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Isometric Zoom Modal -->
+  <div class="modal-overlay" id="modal-iso-zoom" role="dialog" aria-modal="true" aria-labelledby="iso-zoom-title" aria-hidden="true">
+    <div class="modal modal-wide">
+      <div class="modal-header-row">
+        <h3 id="iso-zoom-title">Isometric Diagram</h3>
+        <div class="iso-toolbar-actions">
+          <div class="iso-zoom-controls" role="group" aria-label="Diagram zoom controls">
+            <button type="button" class="btn-chip" id="btn-iso-zoom-out" aria-label="Zoom out diagram">−</button>
+            <button type="button" class="btn-chip" id="btn-iso-zoom-reset" aria-label="Reset diagram zoom">1×</button>
+            <button type="button" class="btn-chip" id="btn-iso-zoom-in" aria-label="Zoom in diagram">+</button>
+          </div>
+          <button type="button" class="btn-chip hidden" id="btn-iso-zoom-reveal" aria-pressed="false">Reveal Solution</button>
+          <button type="button" class="btn-icon" id="btn-close-iso-zoom" aria-label="Close zoomed diagram">×</button>
+        </div>
+      </div>
+      <div id="iso-zoom-box" class="iso-zoom-box"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-overlay" id="modal-shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header-row">
+        <h3 id="shortcuts-title">Keyboard Shortcuts</h3>
+        <button type="button" class="btn-icon" id="btn-close-shortcuts" aria-label="Close shortcuts">×</button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-row"><span>Select Answer A–D</span><span><kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd></span></div>
+        <div class="shortcut-row"><span>Strike Through Option</span><span><kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>4</kbd> / Right-Click</span></div>
+        <div class="shortcut-row"><span>Previous / Next Question</span><span><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></span></div>
+        <div class="shortcut-row"><span>Flag / Bookmark / Code Hint</span><span><kbd>F</kbd> / <kbd>S</kbd> / <kbd>H</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Navigator Grid</span><span><kbd>G</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Reference &amp; Calc</span><span><kbd>R</kbd></span></div>
+        <div class="shortcut-row"><span>Flip / Rate Flashcard</span><span><kbd>Space</kbd> · <kbd>1</kbd>–<kbd>3</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Theme / Close Drawer</span><span><kbd>T</kbd> / <kbd>Esc</kbd></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Bank Explorer Modal -->
+  <div class="modal-overlay" id="modal-explorer" role="dialog" aria-modal="true" aria-labelledby="explorer-title" aria-hidden="true">
+    <div class="modal modal-wide">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="explorer-title">Question Bank Explorer</h3>
+          <span class="muted" id="explorer-count-label">0 matching questions</span>
+        </div>
+        <div class="iso-toolbar-actions">
+          <button type="button" class="btn-primary" id="btn-explorer-drill">Drill Matching</button>
+          <button type="button" class="btn-icon" id="btn-close-explorer" aria-label="Close question explorer">×</button>
+        </div>
+      </div>
+      <div class="explorer-filters">
+        <input type="search" id="explorer-search" placeholder="Search question text, code section (§709.1, OAC, IFGC)..." aria-label="Search question bank">
+        <div class="explorer-filter-row">
+          <select id="explorer-track" aria-label="Filter by track">
+            <option value="all">All Tracks</option>
+            <option value="ocilb-trade">OCILB Plumbing Trade</option>
+            <option value="business-law">Ohio Business &amp; Law</option>
+          </select>
+          <select id="explorer-domain" aria-label="Filter by domain">
+            <option value="all">All Domains</option>
+          </select>
+          <select id="explorer-difficulty" aria-label="Filter by difficulty">
+            <option value="all">All Difficulties</option>
+          </select>
+        </div>
+        <div class="explorer-toggle-row">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="explorer-ohio-only">
+            <span>Ohio Amendments Only</span>
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="explorer-diagram-only">
+            <span>With Isometric Diagram</span>
+          </label>
+        </div>
+      </div>
+      <div id="explorer-list" class="explorer-list"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Data Backup Modal -->
+  <div class="modal-overlay" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header-row">
+        <h3 id="settings-title">Preferences &amp; Study Data</h3>
+        <button type="button" class="btn-icon" id="btn-close-settings" aria-label="Close settings">×</button>
+      </div>
+      <div class="settings-body">
+        <label class="setting-row">
+          <div>
+            <strong>Strict Exam Reference Lock</strong>
+            <span>Hide Reference &amp; Calculators drawer during Official Timed Simulations</span>
+          </div>
+          <input type="checkbox" id="setting-lock-ref">
+        </label>
+        <label class="setting-row">
+          <div>
+            <strong>Show Pace Indicator</strong>
+            <span>Display average minutes/question remaining in timed mode</span>
+          </div>
+          <input type="checkbox" id="setting-pace" checked>
+        </label>
+        <label class="setting-row">
+          <div>
+            <strong>Larger Reading Text</strong>
+            <span>Increase question &amp; explanation typography size</span>
+          </div>
+          <input type="checkbox" id="setting-large-font">
+        </label>
+
+        <div class="settings-divider"></div>
+        <div class="settings-backup-actions">
+          <button type="button" class="btn-secondary" id="btn-export-progress">Export Backup JSON</button>
+          <button type="button" class="btn-secondary" id="btn-import-progress">Import Backup JSON</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden">
+        </div>
+        <button type="button" class="btn-secondary btn-danger-outline" id="btn-reset-progress">Reset All Study Progress &amp; History</button>
+        <p class="muted settings-version-note" id="settings-version-note">Ohio Contractor Plumbing Exam Simulator · v2.0.0 (Offline)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Timer Warning -->
+  <div class="toast-banner" id="timer-warning" role="alert" aria-live="assertive">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span id="timer-warning-text"></span>
+    <button type="button" id="btn-dismiss-warning" aria-label="Dismiss alert">×</button>
+  </div>
+
+  <!-- Scripts in Exact Dependency Order -->
+  <script defer src="js/svg-isometrics.js"></script>
+  <script defer src="data/questions-core-1.js"></script>
+  <script defer src="data/questions-core-2.js"></script>
+  <script defer src="data/questions-ohio-amendments.js"></script>
+  <script defer src="data/questions-isometrics.js"></script>
+  <script defer src="data/questions-math-safety.js"></script>
+  <script defer src="data/questions-business-law.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/calculators.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
