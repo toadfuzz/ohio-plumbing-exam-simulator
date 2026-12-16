@@ -3,10 +3,12 @@
 // Cache-first precache of 100% of app shell, icons, scripts, & question banks
 // ============================================================
 
-const CACHE_NAME = "ohio-plumbing-sim-v2.1.0";
+const PREFIX = "ohio-plumbing:" + self.registration.scope + ":";
+const CACHE_NAME = PREFIX + "v2.1.1";
 
 const PRECACHE_ASSETS = [
   "./index.html",
+  "./js/offline-status.js",
   "./style.css",
   "./manifest.webmanifest",
   "./questions.js",
@@ -44,7 +46,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
   }
 });
 
@@ -55,7 +57,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => key.startsWith(PREFIX) && key !== CACHE_NAME)
             .map((key) => caches.delete(key))
         )
       )
@@ -70,31 +72,14 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Let the browser manage sw.js updates outside CacheStorage
-  if (url.pathname.endsWith("/sw.js")) return;
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-
-      return caches.match(request, { ignoreSearch: true }).then((ignoredSearchCached) => {
-        if (ignoredSearchCached) return ignoredSearchCached;
-
-        if (request.mode === "navigate" || url.pathname.endsWith("/")) {
-          return caches.match("./index.html").then((indexCached) => {
-            if (indexCached) return indexCached;
-            return fetch(request);
-          });
-        }
-
-        return fetch(request).then((networkResponse) => {
-          if (networkResponse && networkResponse.ok && networkResponse.type === "basic") {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-          }
-          return networkResponse;
-        });
-      });
-    })
-  );
+  const scope = self.registration.scope;
+  if (!url.href.startsWith(scope)) return;
+  url.hash = "";
+  url.search = "";
+  if (url.href === scope) url.pathname += "index.html";
+  if (!PRECACHE_ASSETS.some(path => new URL(path, scope).href === url.href)) return;
+  event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+    const hit = await cache.match(url.href);
+    return hit || fetch(request);
+  }));
 });

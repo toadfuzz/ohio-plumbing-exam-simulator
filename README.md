@@ -26,24 +26,16 @@ Download either file from the `dist/` folder:
    - On Google Play Protect's scan prompt, tap **More details → Install anyway**.
    - On Samsung Galaxy phones, if **Auto Blocker** is on (*Settings → Security and privacy → Auto Blocker*), turn it off temporarily to sideload.
 
-### iPhone / iPad
-**Option A — Instant Offline Web App (No Mac Needed):**
-1. Enable **GitHub Pages** in this repository's **Settings → Pages** (serving the `/src` folder or root).
-2. Open the GitHub Pages URL in **Safari** on your iPhone/iPad.
-3. Tap **Share → Add to Home Screen**. Once opened once, the app caches all 380 questions, diagrams, and calculators for full-screen offline use.
+### iPhone and iPad
 
-**Option B — Native Xcode Project (`ios/`):**
-- Open `ios/OhioPlumbingExam.xcodeproj` on a Mac with Xcode 15+ to build and install a native iOS app (see `ios/README.md`).
+Open the hosted simulator in Safari. Tap Share → Add to Home Screen, enable Open as Web App if offered and tap Add. Launch the new icon while connected. Wait for **Ready offline** on the hub before testing in airplane mode. Use the Home Screen app consistently since Safari may keep separate progress. Export progress before removing the app or clearing site data.
 
----
+### Build from source
 
-## Repository Structure
+Edit `src/`. The Apple web app needs no Xcode or Apple account. Run `node scripts/build-pwa.cjs` with Node 22 in a clean checkout. Publish the contents of the new `pwa/` folder together at one HTTPS path. The build verifies asset references and icon sizes and fingerprints the offline cache. Keep the same origin and path for updates. The native `ios/` wrapper is optional and separate.
 
-```text
-dist/        Ready-to-install Windows (.exe) and Android (.apk) builds
-src/         Shared offline web app (380 questions, SVGs, calculators, PWA)
-android/     Native Kotlin Android WebView project (Gradle)
-ios/         Native Swift WKWebView Xcode project
-main.js      Electron desktop entry point
-package.json Electron build configuration
-```
+**Actions → Simulator builds** packages the PWA, unsigned Windows EXEs and a debug APK on pushes to main or manual runs. Download each successful job's artifact from its run. The web artifact needs a hosting deployment after a change. The Android test signing key can change between runners, so back up progress before switching builds. Existing `dist/` downloads are separate from these builds.
+
+### Optional public GitHub Pages deployment
+
+If your plan supports Pages for this private repository, select Settings → Pages → Source → GitHub Actions. Under Actions, run **Publish Apple web app** on main. The job publishes only the staged app and shows the install URL. All questions will be publicly readable. Repeat after web changes. Keep the repository private.
