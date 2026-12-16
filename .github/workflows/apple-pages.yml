@@ -6,6 +6,7 @@ on:
     paths:
       - 'src/**'
       - 'scripts/**'
+      - 'docs/cover.svg'
       - '.github/workflows/apple-pages.yml'
 permissions:
   contents: read

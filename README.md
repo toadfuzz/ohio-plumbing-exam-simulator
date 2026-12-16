@@ -1,20 +1,20 @@
-[![Ohio Plumbing Exam Simulator](docs/cover.svg)](https://toadfuzz.github.io/ohio-pluming-exam-simulator-/)
+[![Ohio Plumbing Exam Simulator](docs/cover.svg)](https://toadfuzz.github.io/ohio-plumbing-exam-simulator/)
 
 <p align="center">
-  <a href="https://toadfuzz.github.io/ohio-pluming-exam-simulator-/"><strong>Open the simulator</strong></a> &nbsp; · &nbsp;
-  <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/">Android &amp; Windows downloads</a> &nbsp; · &nbsp;
+  <a href="https://toadfuzz.github.io/ohio-plumbing-exam-simulator/"><strong>Open the simulator</strong></a> &nbsp; · &nbsp;
+  <a href="https://toadfuzz.github.io/ohio-plumbing-exam-simulator/downloads/">Android &amp; Windows downloads</a> &nbsp; · &nbsp;
   <a href="docs/print-card.png">Print a 5 × 7 card</a>
 </p>
 
 ## Study for the Ohio plumbing contractor exam
 
-<a href="https://toadfuzz.github.io/ohio-pluming-exam-simulator-/"><img align="right" width="152" alt="Scan to open the simulator" src="docs/install.png"></a>
+<a href="https://toadfuzz.github.io/ohio-plumbing-exam-simulator/"><img align="right" width="152" alt="Scan to open the simulator" src="docs/install.png"></a>
 
 Practice a few questions between jobs or sit down for a timed exam. Review missed answers and work through the piping diagrams with solution overlays.
 
 **380 practice questions** cover the plumbing trade (280) and Ohio Business & Law (100). The app includes 75 interactive isometrics, 7 calculators and 9 reference tables.
 
-Scan the code or [open the app](https://toadfuzz.github.io/ohio-pluming-exam-simulator-/). No account required.
+Scan the code or [open the app](https://toadfuzz.github.io/ohio-plumbing-exam-simulator/). No account required.
 
 <br clear="right">
 
@@ -23,8 +23,8 @@ Scan the code or [open the app](https://toadfuzz.github.io/ohio-pluming-exam-sim
 | Device | How to install |
 | --- | --- |
 | iPhone or iPad | Open in **Safari**. Choose **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. |
-| Android | Choose **Install app** in Chrome or download the [signed APK](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/). |
-| Windows | Install from Edge or Chrome, or download the [Windows x64 MSI](https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/). |
+| Android | Choose **Install app** in Chrome or download the [signed APK](https://toadfuzz.github.io/ohio-plumbing-exam-simulator/downloads/). |
+| Windows | Install from Edge or Chrome, or download the [Windows x64 MSI](https://toadfuzz.github.io/ohio-plumbing-exam-simulator/downloads/). |
 | Other devices | Open the simulator in your browser. Choose **Install app** for available options. |
 
 Launch the installed app online and wait for **Ready offline** before disconnecting. Progress stays on the device. Use the backup option in Settings before changing browsers, switching installations or clearing site data. Import your backup in the new installation.
@@ -33,7 +33,7 @@ Launch the installed app online and wait for **Ready offline** before disconnect
 
 ## Found a questionable answer?
 
-[Report a correction](https://github.com/toadfuzz/ohio-pluming-exam-simulator-/issues/new?template=question-correction.yml) with the topic, proposed answer and code edition or section. Please leave actual exam content out of reports.
+[Report a correction](https://github.com/toadfuzz/ohio-plumbing-exam-simulator/issues/new?template=question-correction.yml) with the topic, proposed answer and code edition or section. Please leave actual exam content out of reports.
 
 This independent study aid has no affiliation with OCILB or PSI. Check the current candidate bulletin and applicable Ohio amendments when choosing references.
 

@@ -8,7 +8,7 @@
     <div class="install-row">
       <span role="status">Preparing offline study…</span>
       <button type="button" aria-expanded="false" aria-controls="install-guide">Install app</button>
-      <a href="https://ohio-plumbing-exam.huedalto4096.chatgpt.site/downloads/" target="_blank" rel="noopener">APK &amp; MSI ↗</a>
+      <a href="./downloads/" target="_blank" rel="noopener">Downloads ↗</a>
     </div>
     <div id="install-guide" hidden>
       <p><strong>iPhone or iPad</strong> · Open this page in Safari. Tap Share → Add to Home Screen → Add. Enable Open as Web App if offered.</p>

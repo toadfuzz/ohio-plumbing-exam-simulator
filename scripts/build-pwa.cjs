@@ -31,5 +31,9 @@ for (const [,ref] of read('index.html').toString().matchAll(/(?:src|href)="([^"]
 assert(/PREFIX \+ "[^"]+"/.test(worker), 'Missing cache name');
 worker = worker.replace(/PREFIX \+ "[^"]+"/, 'PREFIX + "' + hash.digest('hex').slice(0,24) + '"');
 fs.writeFileSync(path.join(out,'sw.js'),worker);
+// The download page is online-only. Keep native installers out of the offline cache.
+fs.mkdirSync(path.join(out,'downloads'), {recursive:true});
+fs.copyFileSync('src/downloads/index.html', path.join(out,'downloads/index.html'));
+fs.copyFileSync('docs/cover.svg', path.join(out,'downloads/cover.svg'));
 fs.renameSync(out,'pwa');
 console.log('Validated and staged ' + assets.length + ' offline assets in pwa/');
